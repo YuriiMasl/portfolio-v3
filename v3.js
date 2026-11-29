@@ -433,3 +433,85 @@
   /* Кнопки внутри кейсов ведут к той же смотровой */
   window.portfolioShowroom = { open: openShowroom, close: closeShowroom };
 })();
+
+/* --- Калькулятор ориентира по стоимости ---------------------------- */
+(function () {
+  var form = document.querySelector('[data-estimate]');
+  if (!form) return;
+
+  var sumEl = form.querySelector('[data-sum]');
+  var termEl = form.querySelector('[data-term]');
+  var sendEl = form.querySelector('[data-send]');
+  var volumeGroup = form.querySelector('[data-volume]');
+
+  var KIND = {
+    vitrina: { base: 30000, days: 10, label: 'витрина' },
+    catalog: { base: 50000, days: 15, label: 'каталог' },
+    redesign: { base: 40000, days: 12, label: 'редизайн' }
+  };
+  var VOLUME = {
+    s: { add: 0, days: 0, label: 'до 10 позиций' },
+    m: { add: 8000, days: 5, label: '10–30 позиций' },
+    l: { add: 20000, days: 12, label: 'больше 30 позиций' }
+  };
+  var CONTENT = {
+    own: { add: 0, days: 0, label: 'материалы свои' },
+    help: { add: 7000, days: 3, label: 'нужна помощь с текстами' },
+    full: { add: 12000, days: 7, label: 'тексты и подбор фото' }
+  };
+  var SPEED = {
+    normal: { price: 1, days: 1, label: 'обычный срок' },
+    rush: { price: 1.3, days: 0.6, label: 'срочно' }
+  };
+
+  function money(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+
+  function plural(n, one, few, many) {
+    var tail = n % 100;
+    if (tail >= 11 && tail <= 14) return many;
+    tail = n % 10;
+    if (tail === 1) return one;
+    if (tail >= 2 && tail <= 4) return few;
+    return many;
+  }
+
+  function read(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function render() {
+    var kind = KIND[read('kind')] || KIND.vitrina;
+    var content = CONTENT[read('content')] || CONTENT.own;
+    var speed = SPEED[read('speed')] || SPEED.normal;
+    var isCatalog = read('kind') === 'catalog';
+    var volume = isCatalog ? (VOLUME[read('volume')] || VOLUME.s) : VOLUME.s;
+
+    if (volumeGroup) volumeGroup.hidden = !isCatalog;
+
+    var base = kind.base + (isCatalog ? volume.add : 0) + content.add;
+    var low = Math.round(base * speed.price / 1000) * 1000;
+    var high = Math.round(base * speed.price * 1.25 / 1000) * 1000;
+    var days = Math.round((kind.days + (isCatalog ? volume.days : 0) + content.days) * speed.days);
+    var daysHigh = Math.max(days + 3, Math.round(days * 1.35));
+
+    if (sumEl) sumEl.textContent = money(low) + ' – ' + money(high) + ' ₽';
+    if (termEl) {
+      termEl.textContent = 'примерно ' + days + '–' + daysHigh + ' рабочих ' + plural(daysHigh, 'день', 'дня', 'дней');
+    }
+
+    if (sendEl) {
+      var text = 'Здравствуйте! Прикинул на сайте: ' + kind.label +
+        (isCatalog ? ', ' + volume.label : '') +
+        ', ' + content.label + ', ' + speed.label +
+        '. Вышло ' + money(low) + '–' + money(high) + ' ₽ и ' + days + '–' + daysHigh + ' рабочих дней. Обсудим?';
+      sendEl.href = 'https://t.me/IOpaWho?text=' + encodeURIComponent(text);
+    }
+  }
+
+  form.addEventListener('change', render);
+  render();
+})();

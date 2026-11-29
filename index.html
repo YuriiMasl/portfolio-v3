@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="workshop.css?v=20261120d8">
 <link rel="stylesheet" href="hero.css?v=20261120d8">
 <link rel="stylesheet" href="redesign.css?v=20261120d10">
-<link rel="stylesheet" href="v3.css?v=20261129v">
+<link rel="stylesheet" href="v3.css?v=20261129w">
 
 <noscript><style>.hero-stage{opacity:1}</style></noscript>
 </head>
@@ -66,6 +66,7 @@
       <nav class="tabs" aria-label="Основная навигация">
         <a class="tab" href="#work">Работы</a>
         <a class="tab" href="#services">Услуги</a>
+        <a class="tab" href="#estimate">Стоимость</a>
         <a class="tab" href="#process">Процесс</a>
         <a class="tab" href="#about">Обо мне</a>
         <details class="mobile-menu">
@@ -73,6 +74,7 @@
           <div class="mobile-menu__panel">
             <a href="#work">Выбрать проект</a>
             <a href="#services">Что можно заказать</a>
+            <a href="#estimate">Сколько это стоит</a>
             <a href="#process">Как я работаю</a>
             <a href="#about">Обо мне</a>
             <a href="#faq">Частые вопросы</a>
@@ -454,7 +456,64 @@
           </dd>
         </div>
       </dl>
-      <p class="service-note">Стоимость зависит от объёма и задач. Обсудим её после короткого разговора — <a href="#contact">напишите</a>.</p>
+      <p class="service-note">Ориентир по деньгам и срокам можно собрать за десять секунд — <a href="#estimate">калькулятор ниже</a>. Точную сумму назову после короткого разговора.</p>
+    </div>
+  </section>
+
+  <section class="estimate" id="estimate" aria-labelledby="estimate-title">
+    <div class="wrap">
+      <div class="estimate__head">
+        <h2 id="estimate-title">Сколько это стоит</h2>
+        <p class="estimate__lead">Соберите свой вариант — вилку и срок покажу сразу, без переписки. Это ориентир, а не оферта: точную сумму называю после разговора и фиксирую до старта.</p>
+      </div>
+
+      <form class="estimate__form" data-estimate>
+        <div>
+          <fieldset class="estimate__group">
+            <legend>Что нужно</legend>
+            <div class="estimate__row">
+              <label class="estimate__opt"><input type="radio" name="kind" value="vitrina" checked><span>Витрина</span><em>одна страница</em></label>
+              <label class="estimate__opt"><input type="radio" name="kind" value="catalog"><span>Каталог</span><em>товары или услуги</em></label>
+              <label class="estimate__opt"><input type="radio" name="kind" value="redesign"><span>Редизайн</span><em>сайт уже есть</em></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="estimate__group" data-volume hidden>
+            <legend>Сколько позиций в каталоге</legend>
+            <div class="estimate__row">
+              <label class="estimate__opt"><input type="radio" name="volume" value="s" checked><span>до 10</span></label>
+              <label class="estimate__opt"><input type="radio" name="volume" value="m"><span>10–30</span></label>
+              <label class="estimate__opt"><input type="radio" name="volume" value="l"><span>больше 30</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="estimate__group">
+            <legend>Тексты и фотографии</legend>
+            <div class="estimate__row">
+              <label class="estimate__opt"><input type="radio" name="content" value="own" checked><span>Свои</span><em>пришлю готовое</em></label>
+              <label class="estimate__opt"><input type="radio" name="content" value="help"><span>Помочь с текстами</span></label>
+              <label class="estimate__opt"><input type="radio" name="content" value="full"><span>Под ключ</span><em>тексты и фото</em></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="estimate__group">
+            <legend>Сроки</legend>
+            <div class="estimate__row">
+              <label class="estimate__opt"><input type="radio" name="speed" value="normal" checked><span>Обычные</span></label>
+              <label class="estimate__opt"><input type="radio" name="speed" value="rush"><span>Срочно</span><em>вдвое быстрее</em></label>
+            </div>
+          </fieldset>
+
+          <p class="estimate__market">Для сверки: в Воронеже студии просят за визитку и лендинг от 25–50 тысяч, за каталог — от 50–95 тысяч, сроки 2–6 недель. Я работаю один, поэтому беру ниже студий и не отдаю проект подрядчику.</p>
+        </div>
+
+        <output class="estimate__out" role="status" aria-live="polite" data-estimate-out>
+          <span class="estimate__sum" data-sum>30 000 – 38 000 ₽</span>
+          <span class="estimate__term" data-term>около 10–15 рабочих дней</span>
+          <a class="estimate__send" data-send href="https://t.me/IOpaWho">Обсудить в Telegram</a>
+          <p class="estimate__hint">Вилка, а не оферта: зависит от объёма и готовности материалов. Правки по согласованному объёму входят в работу.</p>
+        </output>
+      </form>
     </div>
   </section>
 
@@ -467,11 +526,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Сколько стоит сайт?</summary>
-          <p class="faq-answer">Стоимость зависит от объёма: сколько страниц, нужен ли каталог, кто готовит тексты и фотографии. После короткого разговора я называю ориентир и состав работ; итоговую сумму фиксируем до старта.</p>
+          <p class="faq-answer">Вилка видна сразу в <a href="#estimate">калькуляторе</a>: витрина — примерно 30–50 тысяч, каталог — 55–90 тысяч, редизайн — 40–60 тысяч. Итог зависит от объёма, текстов и сроков; сумму фиксирую до старта, чтобы она не выросла в процессе.</p>
         </details>
         <details class="faq-item">
           <summary>Сколько времени занимает разработка?</summary>
-          <p class="faq-answer">Срок зависит от объёма сайта и готовности материалов. Точный срок ставлю после того, как определим структуру и список страниц.</p>
+          <p class="faq-answer">Витрина — около двух недель, каталог — три-четыре недели, редизайн — примерно три. Точный срок говорю, когда понятна структура и есть материалы: чаще всего проект тормозят не работы, а ожидание текстов и фото.</p>
         </details>
         <details class="faq-item">
           <summary>Кто готовит тексты и изображения?</summary>
@@ -581,7 +640,7 @@
 <script src="hero-layout.js?v=20261120d9" defer></script>
 <script src="hero-cta.js?v=20261120d8" defer></script>
 <script src="portfolio-motion.js?v=20261120d8" defer></script>
-<script src="v3.js?v=20261129t" defer></script>
+<script src="v3.js?v=20261129w" defer></script>
 
 </body>
 </html>

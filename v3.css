@@ -564,3 +564,177 @@ body.is-resizing iframe { pointer-events: none; }
   .case-shelf__media img,
   .case-shelf__media video { transition: none; }
 }
+
+/* --- 8. Калькулятор ориентира -------------------------------------- */
+
+.estimate {
+  --anchor-inset: clamp(72px, 9vw, 128px);
+  position: relative;
+  padding: clamp(56px, 8vw, 112px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.estimate__head {
+  display: grid;
+  gap: 16px;
+  max-width: 62rem;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.estimate h2 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(34px, 4vw, 56px);
+}
+
+@media (max-width: 700px) {
+  .estimate h2 { font-size: 32px; }
+}
+
+.estimate__lead {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--bone-dim);
+  line-height: 1.6;
+}
+
+.estimate__form {
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 980px) {
+  .estimate__form {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr);
+    align-items: start;
+  }
+  .estimate__out { position: sticky; top: 104px; }
+}
+
+.estimate__group {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.estimate__group legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.estimate__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.estimate__opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(255, 253, 248, .02);
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+  min-height: 44px;
+}
+
+.estimate__opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.estimate__opt span { font-size: 15px; }
+
+.estimate__opt em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.estimate__opt:hover { border-color: var(--line-glass); }
+
+.estimate__opt:has(input:checked) {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--accent-ink);
+}
+
+.estimate__opt:has(input:checked) em { color: rgba(32, 23, 15, .62); }
+
+.estimate__opt:has(input:focus-visible) {
+  outline: 2px solid var(--glass-light);
+  outline-offset: 3px;
+}
+
+.estimate__opt[hidden] { display: none; }
+
+.estimate__out {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line-glass);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(230, 211, 189, .10), transparent 60%),
+    rgba(255, 253, 248, .03);
+}
+
+.estimate__sum {
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--glass-highlight);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate__term {
+  font-size: 14px;
+  color: var(--bone-dim);
+}
+
+.estimate__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--bone);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.estimate__send:hover { background: var(--glass-highlight); transform: translateY(-1px); }
+
+.estimate__hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.estimate__market {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estimate__send, .estimate__opt { transition: none; }
+  .estimate__send:hover { transform: none; }
+}

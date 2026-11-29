@@ -162,9 +162,9 @@ class PortfolioChecks(unittest.TestCase):
             if tag == 'a' and href.startswith('#'):
                 self.assertIn(href[1:], ids)
         telegram = [a for t, a in DOCUMENT.elements if t == 'a' and a.get('href') == 'https://t.me/IOpaWho']
-        self.assertEqual(len(telegram), 3)  # header + hero + contact
+        self.assertEqual(len(telegram), 4)  # шапка + герой + калькулятор + контакты
         menu = HTML.split('<details class="mobile-menu">', 1)[1].split('</details>', 1)[0]
-        self.assertEqual(re.findall(r'<a href="([^"]+)"', menu), ['#work', '#services', '#process', '#about', '#faq', '#contact'])
+        self.assertEqual(re.findall(r'<a href="([^"]+)"', menu), ['#work', '#services', '#estimate', '#process', '#about', '#faq', '#contact'])
         self.assertEqual(HTML.count('<details class="faq-item">'), 7)
         self.assertEqual(HTML.count('<li class="step">'), 6)
         self.assertIn('id="process"', HTML)
