@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АТЕЛЬЕ ТИХО — архитектурное бюро</title>
+<meta name="description" content="Демо-концепт сайта архитектурного бюро «Ателье Тихо»: дома, интерьеры и общественные пространства.">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f3f0ea;
+  --ink:#141414;
+  --accent:#b4552d;
+  --accent-d:#8f4120;
+  --muted:#5b5750;
+  --paper:#ebe6dc;
+  --line:rgba(20,20,20,.14);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(20px,4.2vw,64px);
+  --max:1320px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.is-locked{overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+
+svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-64px;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:200;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{font:600 .72rem/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-d)}
+.ph{position:relative;overflow:hidden;background:var(--paper)}
+.ph>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);text-decoration:none;font-size:.9rem;letter-spacing:.04em;cursor:pointer;transition:background .25s,border-color .25s,color .25s;white-space:nowrap}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--lg{min-height:56px;padding:0 32px;font-size:1rem}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn--accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--accent:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.link{color:var(--accent-d);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:.95rem}
+.link:hover{color:var(--ink)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(243,240,234,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);letter-spacing:.22em;font-size:.95rem;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:none}
+.nav{margin-left:auto}
+.nav ul{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px)}
+.nav a:not(.btn){position:relative;display:inline-block;padding:6px 0;text-decoration:none;font-size:.9rem;letter-spacing:.02em}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after,.nav a:not(.btn):focus-visible::after{transform:scaleX(1)}
+.nav__cta{display:none}
+.menu-btn{display:none;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--ink);cursor:pointer;font-size:.9rem;letter-spacing:.04em;margin-left:auto}
+
+
+/* Hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,112px)}
+.hero h1{font:400 clamp(2.6rem,7.4vw,6.8rem)/1.02 var(--serif);letter-spacing:-.025em;margin:22px 0 clamp(32px,5vw,64px);max-width:15ch;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero__row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end;padding-top:28px;border-top:1px solid var(--line);margin-bottom:clamp(36px,5vw,72px)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--muted);max-width:38em}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.frame__img{aspect-ratio:2.1/1;border:1px solid var(--line)}
+.frame figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Sections */
+.section{padding:clamp(72px,10vw,144px) 0}
+.section--paper{background:var(--paper);border-block:1px solid var(--line)}
+.section__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-bottom:clamp(24px,3vw,40px)}
+h2{font:400 clamp(2rem,4.6vw,3.6rem)/1.08 var(--serif);letter-spacing:-.02em;margin-top:14px;text-wrap:balance}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 20px;background:transparent;border:1px solid var(--ink);cursor:pointer;font-size:.85rem;letter-spacing:.04em;transition:background .2s,color .2s}
+.chip:hover{background:rgba(20,20,20,.07)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.count{font-size:.85rem;color:var(--muted);margin-bottom:28px}
+
+/* Project cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(20px,3vw,48px)}
+.project{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.project__media{display:block;aspect-ratio:4/3;border:1px solid var(--line)}
+.project__media svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.project:hover .project__media svg,.project:focus-visible .project__media svg{transform:scale(1.04)}
+.project__no{position:absolute;left:14px;top:12px;z-index:1;font:600 .72rem/1 var(--sans);letter-spacing:.18em;background:rgba(243,240,234,.88);padding:6px 9px}
+.project__body{display:block;padding-top:18px}
+.project__title{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.01em}
+.project__meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;color:var(--muted);font-size:.9rem}
+
+.project__meta span:not(:first-child)::before{content:"·";margin-right:10px;color:var(--accent)}
+.project__more{display:inline-flex;gap:8px;margin-top:14px;padding-bottom:3px;border-bottom:1px solid currentColor;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d)}
+.project__more i{font-style:normal;display:inline-block;transition:transform .3s}
+.project:hover .project__more i,.project:focus-visible .project__more i{transform:translateX(5px)}
+
+/* Approach */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
+.principle{border-top:1px solid var(--ink);padding-top:22px}
+.principle__no{font:italic 400 2.4rem/1 var(--serif);color:var(--accent)}
+.principle h3{font:400 1.7rem/1.2 var(--serif);margin:18px 0 12px;letter-spacing:-.01em}
+.principle p{color:var(--muted);max-width:32em}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.service{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.service__no{font:600 .72rem/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+.service h3{font:400 1.7rem/1.2 var(--serif);margin:16px 0 12px;letter-spacing:-.01em}
+.service p{color:var(--muted)}
+.service ul{margin:22px 0;border-top:1px solid var(--line)}
+.service li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
+.service li::before{content:"";position:absolute;left:0;top:1.2em;width:10px;height:1px;background:var(--accent)}
+.service__result{margin-top:auto;font-size:.9rem}
+.service__result strong{display:block;font:600 .72rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent-d);margin-bottom:4px}
+
+/* Contacts */
+.contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,112px);align-items:start}
+.contacts p.intro{color:var(--muted);margin-top:22px;max-width:30em}
+.contacts-list{margin-top:36px;border-top:1px solid var(--line)}
+.contacts-list div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contacts-list dt{font:600 .72rem/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.contacts-list dd a{color:var(--accent-d)}
+.form{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3.4vw,48px)}
+
+.field{display:block;margin-bottom:24px}
+.field>span{display:block;font:600 .72rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{display:block;width:100%;padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;font-size:1rem}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline-offset:2px}
+.form__note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.result{margin-top:32px;padding-top:28px;border-top:1px solid var(--ink)}
+.result:focus{outline:none}
+.result h3{font:400 1.5rem/1.2 var(--serif)}
+.result .note{font-size:.9rem;color:var(--muted);margin:8px 0 20px}
+.result__actions{display:flex;flex-wrap:wrap;gap:12px}
+.status{min-height:1.6em;margin-top:12px;font-size:.9rem;color:var(--accent-d)}
+
+/* Footer */
+.footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0 32px}
+.footer__top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
+.footer .brand{display:inline-flex}
+.footer p.tag{color:var(--muted);margin-top:16px;max-width:26em;font-size:.95rem}
+.footer h3{font:600 .72rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer li{padding:4px 0}
+.footer li a{text-decoration:none;font-size:.95rem}
+.footer li a:hover{color:var(--accent-d)}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+
+/* Modal */
+body.is-locked .site-header{z-index:1}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(0px,2.4vw,36px)}
+.modal__backdrop{position:absolute;inset:0;background:rgba(20,20,20,.62);opacity:0;transition:opacity .22s}
+.modal__dialog{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);max-height:100%;background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35);opacity:0;transform:translateY(18px);transition:opacity .22s,transform .22s}
+.modal__dialog:focus{outline:none}
+.modal.is-open .modal__backdrop{opacity:1}
+.modal.is-open .modal__dialog{opacity:1;transform:none}
+
+.modal__bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;border-bottom:1px solid var(--line)}
+.modal__close{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:transparent;border:1px solid var(--ink);cursor:pointer;font-size:.85rem;letter-spacing:.04em;transition:background .2s,color .2s}
+.modal__close:hover{background:var(--ink);color:var(--bg)}
+.modal__close span{font-size:1.3rem;line-height:1}
+.modal__scroll{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal__media{aspect-ratio:21/9}
+.modal__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);padding:clamp(24px,4vw,56px)}
+.modal__info h2{font-size:clamp(2rem,3.6vw,3rem);margin-top:12px}
+.modal__desc{color:var(--muted);margin-top:20px;max-width:34em}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:28px 0}
+.specs div{border-top:1px solid var(--line);padding:14px 0}
+.specs div:last-child{grid-column:1/-1}
+.specs dt{font:600 .7rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.specs dd{font:400 1.45rem/1.3 var(--serif);margin-top:4px}
+.modal__plan h3{font:400 1.5rem/1.2 var(--serif);margin-bottom:14px}
+.plan{position:relative;border:1px solid var(--line);background:#faf8f3;padding:12px}
+.plan svg{display:block;width:100%;height:auto}
+.room{cursor:pointer;outline:none}
+.room rect{fill:#f3f0ea;stroke:#141414;stroke-width:2;transition:fill .2s}
+.room .num{font:600 14px var(--sans);fill:#141414;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.room:hover rect,.room.is-active rect{fill:var(--accent)}
+.room:hover .num,.room.is-active .num{fill:#fff}
+.room:focus-visible rect{stroke-width:4}
+.yard{font:italic 13px var(--serif);fill:#5b5750;text-anchor:middle;dominant-baseline:central}
+.scale-txt{font:11px var(--sans);fill:#5b5750}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;font-size:.85rem;line-height:1.3;white-space:nowrap;transform:translate(-50%,-135%)}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.tip.below{transform:translate(-50%,40%)}
+.tip.below::after{bottom:auto;top:-5px}
+.readout{margin-top:14px;min-height:3.4em;font-size:1rem}
+.readout strong{font:400 1.2rem/1.3 var(--serif)}
+.rooms-list{margin-top:10px;border-top:1px solid var(--line)}
+
+.rooms-list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:.95rem;transition:background .2s}
+.rooms-list li.is-active{background:rgba(180,85,45,.12)}
+.rooms-list .n{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--ink);border-radius:50%;font-size:.75rem;font-weight:600}
+.rooms-list .a{color:var(--muted);white-space:nowrap}
+
+/* Responsive */
+@media (max-width:1000px){
+  .principles,.services{grid-template-columns:1fr}
+  .footer__top{grid-template-columns:1fr 1fr}
+  .footer__top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .contacts{grid-template-columns:1fr}
+  .hero__row{grid-template-columns:1fr}
+  .modal{padding:0}
+  .modal__dialog{width:100%;height:100%;border:0}
+  .modal__media{aspect-ratio:4/3}
+  .modal__body{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .header-cta{display:none}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px var(--pad) 24px;box-shadow:0 20px 40px rgba(20,20,20,.08)}
+  .nav.is-open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav a:not(.btn){display:block;padding:16px 0;font:400 1.4rem/1.2 var(--serif)}
+  .nav a:not(.btn)::after{display:none}
+  .nav__cta{display:block;border-bottom:0!important;padding-top:20px}
+  .nav__cta .btn{width:100%}
+}
+@media (max-width:700px){
+
+  .grid{grid-template-columns:1fr}
+  .frame__img{aspect-ratio:4/3}
+  .frame figcaption{flex-direction:column;gap:4px}
+  .footer__top{grid-template-columns:1fr}
+  .contacts-list div{grid-template-columns:1fr;gap:2px}
+  .section__head{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<div id="page">
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Ателье Тихо — на главную">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M2 14h20" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="13" y="14" width="9" height="8" fill="#b4552d"/>
+      </svg>
+      <span>АТЕЛЬЕ ТИХО</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#approach">Подход</a></li>
+        <li><a href="#services">Услуги</a></li>
+
+        <li><a href="#contacts">Контакты</a></li>
+        <li class="nav__cta"><a class="btn btn--accent" href="#contacts">Обсудить проект</a></li>
+      </ul>
+    </nav>
+    <a class="btn header-cta" href="#contacts">Обсудить проект</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Архитектура · Интерьеры · Общественные пространства</p>
+      <h1 id="hero-title">Пространства, в которых <em>хочется остаться</em></h1>
+      <div class="hero__row">
+        <p class="lead">Небольшое бюро. Проектируем дома, интерьеры и общественные здания медленно и внимательно: от первого разговора о месте до последней розетки.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href="#projects">Смотреть проекты</a>
+          <a class="link" href="#contacts">Обсудить проект →</a>
+        </div>
+      </div>
+      <figure class="frame">
+        <div class="frame__img ph">
+          <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кадр-заглушка: вечерний фасад дома у воды" focusable="false">
+            <defs>
+              <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4e9d9"/>
+                <stop offset=".62" stop-color="#ecc7a3"/>
+                <stop offset="1" stop-color="#e2b08a"/>
+              </linearGradient>
+              <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cdb8a0"/>
+
+                <stop offset="1" stop-color="#a99478"/>
+              </linearGradient>
+              <g id="hb">
+                <rect x="330" y="236" width="560" height="16" fill="#141414"/>
+                <rect x="350" y="252" width="520" height="168" fill="#2a2724"/>
+                <rect x="350" y="252" width="170" height="168" fill="#b4552d"/>
+                <rect x="548" y="282" width="292" height="108" fill="#f2cd96"/>
+                <path d="M597 282v108M646 282v108M695 282v108M744 282v108M793 282v108" stroke="#2a2724" stroke-width="4"/>
+                <rect x="872" y="196" width="14" height="224" fill="#141414"/>
+              </g>
+            </defs>
+            <rect width="1200" height="560" fill="url(#hs)"/>
+            <circle cx="760" cy="190" r="96" fill="#fbf1e0" opacity=".85"/>
+            <path d="M0 372C160 330 300 346 450 362S760 372 940 340 1100 330 1200 350V430H0Z" fill="#a99679" opacity=".55"/>
+            <path d="M100 0v560M200 0v560M300 0v560M400 0v560M500 0v560M600 0v560M700 0v560M800 0v560M900 0v560M1000 0v560M1100 0v560" stroke="#141414" stroke-opacity=".07"/>
+            <rect y="420" width="1200" height="140" fill="url(#hw)"/>
+            <use href="#hb" transform="translate(0 840) scale(1 -1)" opacity=".22"/>
+            <path d="M0 450h1200M0 482h1200M0 520h1200" stroke="#f4e9d9" stroke-opacity=".35"/>
+            <use href="#hb"/>
+          </svg>
+        </div>
+        <figcaption><span>Кадр-заглушка · фасад в вечернем свете</span><span>Иллюстрация</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Работы</p>
+          <h2 id="projects-title">Избранные проекты</h2>
+
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр проектов">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="chip" data-filter="houses" aria-pressed="false">Дома</button>
+          <button type="button" class="chip" data-filter="interiors" aria-pressed="false">Интерьеры</button>
+          <button type="button" class="chip" data-filter="public" aria-pressed="false">Общественные</button>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+      <noscript><p>Для просмотра проектов включите JavaScript.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <p class="eyebrow">Подход</p>
+      <h2 id="approach-title">Три принципа, на которых держится каждый проект</h2>
+      <div class="principles">
+        <article class="principle">
+          <p class="principle__no" aria-hidden="true">01</p>
+          <h3>Тишина как материал</h3>
+          <p>Сначала убираем лишнее: шум форм, цветов и функций. То, что остаётся, получает пространство и свет.</p>
+        </article>
+        <article class="principle">
+          <p class="principle__no" aria-hidden="true">02</p>
+          <h3>Свет раньше формы</h3>
+          <p>Начинаем с траектории солнца и взгляда. Окна, проёмы и глубина стен рождаются из дневного света, а не из фасадной идеи.</p>
+        </article>
+        <article class="principle">
+          <p class="principle__no" aria-hidden="true">03</p>
+          <h3>Жить, а не показывать</h3>
+
+          <p>Проект проверяем обычным утром буднего дня: где поставить чашку, как пройти ночью на кухню, куда положить сумку.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="eyebrow">Услуги</p>
+      <h2 id="services-title">Чем мы занимаемся</h2>
+      <div class="services">
+        <article class="service">
+          <p class="service__no">01</p>
+          <h3>Архитектурная концепция</h3>
+          <p>Разбираем участок или помещение, ваши привычки и бюджет, затем предлагаем несколько принципиально разных решений.</p>
+          <ul>
+            <li>Анализ участка и инсоляции</li>
+            <li>Варианты планировки и объёма</li>
+            <li>Эскизы и подбор материалов</li>
+          </ul>
+          <p class="service__result"><strong>Результат</strong>Альбом концепции и согласованная планировка.</p>
+        </article>
+        <article class="service">
+          <p class="service__no">02</p>
+          <h3>Проект и рабочая документация</h3>
+          <p>Чертежи, спецификации и узлы, по которым строят без догадок и переделок.</p>
+          <ul>
+            <li>Архитектурные и конструктивные решения</li>
+            <li>Инженерные разделы вместе со смежниками</li>
+            <li>Ведомости материалов и детали</li>
+          </ul>
+          <p class="service__result"><strong>Результат</strong>Полный комплект чертежей для согласований и стройки.</p>
+
+        </article>
+        <article class="service">
+          <p class="service__no">03</p>
+          <h3>Интерьер и авторский надзор</h3>
+          <p>Продумываем свет, материалы и мебель, а на объекте следим, чтобы построено было то, что нарисовано.</p>
+          <ul>
+            <li>Планировка, освещение, отделка</li>
+            <li>Рабочие чертежи интерьера</li>
+            <li>Регулярные выезды на объект</li>
+          </ul>
+          <p class="service__result"><strong>Результат</strong>Объект, который совпадает с проектом.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap contacts">
+      <div>
+        <p class="eyebrow">Контакты</p>
+        <h2 id="contacts-title">Расскажите о месте и о том, как вы хотите там жить</h2>
+        <p class="intro">Первый разговор ни к чему не обязывает. Мы задаём вопросы, смотрим участок или квартиру и честно говорим, чем можем быть полезны.</p>
+        <dl class="contacts-list">
+          <div><dt>Студия</dt><dd>Москва, Тихий переулок, 7</dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:hello@atelier-tiho.example">hello@atelier-tiho.example</a></dd></div>
+          <div><dt>Часы</dt><dd>Пн–Пт, 10:00–19:00</dd></div>
+        </dl>
+      </div>
+      <div>
+        <form class="form" id="form" aria-label="Форма обращения">
+          <label class="field"><span>Как вас зовут</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+          <label class="field"><span>Телефон или e-mail</span><input id="f-contact" name="contact" type="text" autocomplete="email" required></label>
+
+          <label class="field"><span>Что проектируем</span>
+            <select id="f-kind" name="kind">
+              <option>Частный дом</option>
+              <option>Интерьер</option>
+              <option>Общественное пространство</option>
+              <option>Пока не знаю</option>
+            </select>
+          </label>
+          <label class="field"><span>Коротко о задаче</span><textarea id="f-msg" name="msg" rows="3"></textarea></label>
+          <button class="btn btn--lg" type="submit">Подготовить сообщение</button>
+          <p class="form__note">Это демо-сайт: форма ничего не отправляет, а собирает текст, который можно скопировать.</p>
+        </form>
+        <div class="result" id="result" tabindex="-1" hidden>
+          <h3>Сообщение готово</h3>
+          <p class="note">Скопируйте текст или откройте его в почтовой программе.</p>
+          <label class="field"><span>Текст сообщения</span><textarea id="out" rows="6" readonly></textarea></label>
+          <div class="result__actions">
+            <button type="button" class="btn" id="copy">Скопировать текст</button>
+            <a class="btn btn--ghost" id="mail" href="mailto:hello@atelier-tiho.example">Открыть в почте</a>
+          </div>
+          <p class="status" id="copy-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#top" aria-label="Ателье Тихо — наверх">
+
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 14h20" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="13" y="14" width="9" height="8" fill="#b4552d"/>
+          </svg>
+          <span>АТЕЛЬЕ ТИХО</span>
+        </a>
+        <p class="tag">Архитектурное бюро для тех, кто хочет меньше шума и больше света.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <ul>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#approach">Подход</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Связь</h3>
+        <ul>
+          <li><a href="mailto:hello@atelier-tiho.example">hello@atelier-tiho.example</a></li>
+          <li>Москва, Тихий переулок, 7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>Демо-концепт. Бюро, проекты и имена вымышлены.</p>
+      <p>© 2026 Ателье Тихо</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-desc" tabindex="-1">
+    <div class="modal__bar">
+      <p class="eyebrow" id="m-index"></p>
+      <button type="button" class="modal__close" data-close>Закрыть <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="modal__scroll" id="m-scroll">
+      <div class="modal__media ph" id="m-media" role="img"></div>
+      <div class="modal__body">
+        <div class="modal__info">
+          <p class="eyebrow" id="m-kind"></p>
+          <h2 id="m-title"></h2>
+          <p class="modal__desc" id="m-desc"></p>
+          <dl class="specs">
+            <div><dt>Площадь</dt><dd id="m-area"></dd></div>
+            <div><dt>Год</dt><dd id="m-year"></dd></div>
+            <div><dt>Локация</dt><dd id="m-place"></dd></div>
+          </dl>
+          <button type="button" class="btn btn--accent" id="m-cta">Обсудить похожий проект</button>
+        </div>
+        <div class="modal__plan">
+          <h3 id="plan-title">План</h3>
+          <div class="plan" id="plan">
+            <div id="plan-svg"></div>
+            <div class="tip" id="tip" aria-hidden="true" hidden></div>
+          </div>
+          <p class="readout" id="readout" aria-live="polite"></p>
+          <ol class="rooms-list" id="rooms-list" aria-label="Экспликация помещений"></ol>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var NB='\u00A0';
+  var fmt=function(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:1});};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Иллюстрации-заглушки ---------- */
+  function pine(x,y,s,c){
+    return '<g fill="'+c+'">'+
+      '<polygon points="'+x+','+(y-90*s)+' '+(x-28*s)+','+(y-40*s)+' '+(x+28*s)+','+(y-40*s)+'"/>'+
+      '<polygon points="'+x+','+(y-60*s)+' '+(x-38*s)+','+(y-10*s)+' '+(x+38*s)+','+(y-10*s)+'"/>'+
+      '<polygon points="'+x+','+(y-30*s)+' '+(x-46*s)+','+(y+20*s)+' '+(x+46*s)+','+(y+20*s)+'"/>'+
+      '<rect x="'+(x-3*s)+'" y="'+(y+20*s)+'" width="'+(6*s)+'" height="'+(22*s)+'"/></g>';
+  }
+  var SCENES={
+    house:function(id){
+      return '<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6d6"/><stop offset=".7" stop-color="#e8c3a0"/><stop offset="1" stop-color="#d9a982"/></linearGradient></defs>'+
+        '<rect width="600" height="450" fill="url(#'+id+'g)"/>'+
+        '<circle cx="468" cy="140" r="52" fill="#fbf2e3" opacity=".8"/>'+
+        '<path d="M0 292C90 262 170 270 250 288S430 296 600 266V450H0Z" fill="#a99679" opacity=".5"/>'+
+        pine(48,300,1.15,'#3b4034')+pine(100,310,.9,'#444a3a')+pine(552,305,1.2,'#3b4034')+pine(505,315,.85,'#444a3a')+
+        '<rect y="338" width="600" height="112" fill="#5f5b49"/>'+
+        '<polygon points="108,258 300,214 492,258 492,268 108,268" fill="#b4552d"/>'+
+        '<rect x="124" y="268" width="352" height="72" fill="#2a2724"/>'+
+
+        '<rect x="140" y="280" width="168" height="60" fill="#f2cd96"/>'+
+        '<path d="M196 280v60M252 280v60" stroke="#2a2724" stroke-width="4"/>'+
+        '<rect x="326" y="280" width="64" height="60" fill="#e6d3b8"/>'+
+        '<path d="M326 280v60" stroke="#2a2724" stroke-width="3"/>'+
+        '<rect x="408" y="288" width="52" height="52" fill="#f2cd96" opacity=".85"/>'+
+        '<rect x="100" y="340" width="400" height="6" fill="#141414" opacity=".35"/>';
+    },
+    interior:function(id){
+      return '<defs><linearGradient id="'+id+'w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ead9c3"/><stop offset="1" stop-color="#dcc6aa"/></linearGradient>'+
+        '<linearGradient id="'+id+'l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e3" stop-opacity=".8"/><stop offset="1" stop-color="#fff6e3" stop-opacity="0"/></linearGradient></defs>'+
+        '<rect width="600" height="450" fill="url(#'+id+'w)"/>'+
+        '<rect y="332" width="600" height="118" fill="#b08f6c"/>'+
+        '<path d="M0 332h600" stroke="#141414" stroke-opacity=".2"/>'+
+        '<path d="M70 332V170Q70 112 132 112T194 170V332Z" fill="#f6f1e7"/>'+
+        '<path d="M132 112V332M70 224h124" stroke="#d1bfa4" stroke-width="3"/>'+
+        '<path d="M70 332V170Q70 112 132 112T194 170V332Z" fill="none" stroke="#141414" stroke-opacity=".55" stroke-width="3"/>'+
+        '<polygon points="70,332 194,332 330,446 120,446" fill="url(#'+id+'l)"/>'+
+        '<rect x="252" y="152" width="76" height="86" fill="none" stroke="#141414" stroke-opacity=".5" stroke-width="2"/>'+
+        '<rect x="264" y="164" width="52" height="62" fill="#c9a98a" opacity=".7"/>'+
+        '<ellipse cx="410" cy="404" rx="190" ry="30" fill="#c9a98a" opacity=".7"/>'+
+        '<path d="M420 0V178" stroke="#141414" stroke-width="2"/>'+
+        '<polygon points="386,218 454,218 520,330 320,330" fill="#fff0cf" opacity=".26"/>'+
+        '<path d="M386 214a34 34 0 0 1 68 0Z" fill="#b4552d"/>'+
+        '<ellipse cx="420" cy="214" rx="34" ry="4" fill="#f5cf8f"/>'+
+        '<rect x="288" y="252" width="264" height="44" rx="14" fill="#8b977d"/>'+
+        '<rect x="300" y="274" width="240" height="62" rx="10" fill="#7d8a6e"/>'+
+        '<rect x="316" y="332" width="10" height="14" fill="#141414"/><rect x="514" y="332" width="10" height="14" fill="#141414"/>'+
+        '<rect x="234" y="320" width="4" height="30" fill="#2a2724"/>'+
+        '<ellipse cx="236" cy="318" rx="30" ry="6" fill="#2a2724"/>';
+    },
+    public:function(id){
+      var slats='',x;
+
+      for(x=96;x<=504;x+=12){slats+='<rect x="'+x+'" y="212" width="4" height="116" fill="#e9dfcd"/>';}
+      return '<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece6d9"/><stop offset="1" stop-color="#d6cdbb"/></linearGradient></defs>'+
+        '<rect width="600" height="450" fill="url(#'+id+'g)"/>'+
+        '<circle cx="130" cy="128" r="40" fill="#b4552d" opacity=".85"/>'+
+        '<rect y="330" width="600" height="120" fill="#cfc3ae"/>'+
+        '<rect x="48" y="196" width="504" height="14" fill="#141414"/>'+
+        '<rect x="64" y="210" width="472" height="120" fill="#2a2724"/>'+
+        '<rect x="84" y="226" width="432" height="92" fill="#f0cf9a"/>'+
+        slats+
+        '<rect x="48" y="330" width="504" height="8" fill="#141414" opacity=".5"/>'+
+        '<rect x="230" y="338" width="140" height="8" fill="#b9ab94"/>'+
+        '<rect x="212" y="346" width="176" height="8" fill="#a99b84"/>'+
+        '<rect x="28" y="298" width="4" height="42" fill="#3b4034"/><circle cx="30" cy="282" r="26" fill="#7d8a6e"/>'+
+        '<rect x="568" y="304" width="4" height="36" fill="#3b4034"/><circle cx="570" cy="290" r="22" fill="#8b977d"/>';
+    },
+    court:function(id){
+      return '<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8d8"/><stop offset="1" stop-color="#e6c8a8"/></linearGradient></defs>'+
+        '<rect width="600" height="450" fill="url(#'+id+'g)"/>'+
+        '<circle cx="470" cy="120" r="42" fill="#fbf2e3" opacity=".8"/>'+
+        '<rect y="338" width="600" height="112" fill="#cdbd9f"/>'+
+        '<rect x="210" y="262" width="180" height="76" fill="#e1d4bd"/>'+
+        '<rect x="210" y="254" width="180" height="10" fill="#141414"/>'+
+        '<rect x="228" y="280" width="144" height="58" fill="#2a2724"/>'+
+        '<rect x="236" y="288" width="60" height="50" fill="#f2cd96"/><rect x="304" y="288" width="60" height="50" fill="#f2cd96" opacity=".8"/>'+
+        '<rect x="60" y="208" width="150" height="130" fill="#2a2724"/>'+
+        '<rect x="52" y="198" width="166" height="12" fill="#141414"/>'+
+        '<rect x="80" y="236" width="40" height="102" fill="#f2cd96"/><rect x="136" y="236" width="56" height="60" fill="#e6d3b8"/>'+
+        '<rect x="390" y="208" width="150" height="130" fill="#b4552d"/>'+
+        '<rect x="382" y="198" width="166" height="12" fill="#141414"/>'+
+        '<rect x="408" y="240" width="110" height="64" fill="#2a2724"/><rect x="416" y="248" width="94" height="48" fill="#f2cd96"/>'+
+        '<rect x="296" y="268" width="8" height="84" fill="#3b4034"/>'+
+        '<circle cx="300" cy="232" r="40" fill="#7d8a6e"/><circle cx="276" cy="252" r="26" fill="#8b977d"/><circle cx="326" cy="254" r="28" fill="#6f7d62"/>'+
+
+        '<path d="M60 356h480M40 378h520M20 408h560" stroke="#141414" stroke-opacity=".12"/>';
+    }
+  };
+  function art(scene,id){
+    return '<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+SCENES[scene](id)+'</svg>';
+  }
+
+  /* ---------- Данные проектов ---------- */
+  var projects=[
+    {title:'Дом на опушке',cat:'houses',typeLabel:'Частный дом',scene:'house',year:2022,place:'Калужская область',planTitle:'План дома',scale:.05,
+     desc:'Одноэтажный дом вдоль кромки соснового леса. Длинное остекление гостиной смотрит на поляну, спальное крыло развёрнуто к утреннему свету, а кровля с широкими свесами защищает от летнего перегрева.',
+     rooms:[
+       {name:'Гостиная и кухня',x:20,y:20,w:220,h:160},
+       {name:'Прихожая',x:20,y:180,w:80,h:100},
+       {name:'Кабинет',x:100,y:180,w:140,h:100},
+       {name:'Главная спальня',x:240,y:20,w:180,h:120},
+       {name:'Санузел',x:240,y:140,w:100,h:70},
+       {name:'Гардеробная',x:340,y:140,w:80,h:70},
+       {name:'Гостевая спальня',x:240,y:210,w:180,h:70}
+     ]},
+    {title:'Квартира «Тёплый свет»',cat:'interiors',typeLabel:'Интерьер',scene:'interior',year:2024,place:'Санкт-Петербург',planTitle:'План квартиры',scale:.05,
+     desc:'Квартира в доме начала XX века. Мы убрали лишние перегородки и сохранили арочные проёмы, вернув комнатам высоту и свет. Тёплая штукатурка, дерево и мягкое освещение, всё остальное убрано.',
+     rooms:[
+       {name:'Гостиная-кухня',x:60,y:70,w:170,h:100},
+       {name:'Прихожая',x:60,y:170,w:70,h:60},
+       {name:'Кабинет-библиотека',x:130,y:170,w:100,h:60},
+       {name:'Спальня',x:230,y:70,w:150,h:80},
+       {name:'Санузел',x:230,y:150,w:80,h:80},
+       {name:'Гардеробная',x:310,y:150,w:70,h:80}
+     ]},
+    {title:'Читальня «Тихая»',cat:'public',typeLabel:'Общественное здание',scene:'public',year:2023,place:'Тверская область',planTitle:'План здания',scale:.1,
+     desc:'Районная библиотека с читальным залом, лекторием и детским уголком. Вертикальные рейки на фасаде дают тень и ритм, а внутри зал освещён рассеянным северным светом без бликов на страницах.',
+
+     rooms:[
+       {name:'Читальный зал',x:20,y:60,w:240,h:110},
+       {name:'Детский уголок',x:20,y:170,w:120,h:50},
+       {name:'Лекторий',x:140,y:170,w:120,h:50},
+       {name:'Вход и гардероб',x:260,y:60,w:80,h:80},
+       {name:'Кафе',x:340,y:60,w:80,h:80},
+       {name:'Хранение фондов',x:260,y:140,w:160,h:80}
+     ]},
+    {title:'Дом-двор',cat:'houses',typeLabel:'Частный дом',scene:'court',year:2023,place:'Тульская область',planTitle:'План дома',scale:.05,
+     yard:{x:160,y:40,w:120,h:120},
+     desc:'Дом на трёх крыльях вокруг внутреннего двора. Двор защищён от ветра и летом становится продолжением кухни. Спальное и рабочее крылья разведены, чтобы по утрам никто никому не мешал.',
+     rooms:[
+       {name:'Спальня',x:40,y:40,w:120,h:90},
+       {name:'Санузел',x:40,y:130,w:60,h:50},
+       {name:'Гардеробная',x:100,y:130,w:60,h:50},
+       {name:'Детская',x:40,y:180,w:120,h:60},
+       {name:'Гостиная',x:160,y:160,w:120,h:80},
+       {name:'Кухня-столовая',x:280,y:40,w:120,h:110},
+       {name:'Кладовая',x:280,y:150,w:60,h:40},
+       {name:'Техническая',x:340,y:150,w:60,h:40},
+       {name:'Мастерская',x:280,y:190,w:120,h:50}
+     ]}
+  ];
+  projects.forEach(function(p){
+    p.rooms.forEach(function(r){r.area=Math.round(r.w*r.h*p.scale*p.scale*10)/10;});
+    p.area=Math.round(p.rooms.reduce(function(a,r){return a+r.area;},0)*10)/10;
+  });
+  var KIND_BY_CAT={houses:'Частный дом',interiors:'Интерьер',public:'Общественное пространство'};
+
+  /* ---------- Карточки и фильтр ---------- */
+  var grid=$('#grid'),count=$('#count');
+  grid.innerHTML=projects.map(function(p,i){
+
+    return '<li data-cat="'+p.cat+'"><button type="button" class="project" data-i="'+i+'" aria-haspopup="dialog">'+
+      '<span class="project__media ph">'+art(p.scene,'c'+i)+'<span class="project__no" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span></span>'+
+      '<span class="project__body"><span class="project__title">'+p.title+'</span>'+
+      '<span class="project__meta"><span>'+p.typeLabel+'</span><span>'+fmt(p.area)+NB+'м²</span><span>'+p.year+'</span></span>'+
+      '<span class="project__more" aria-hidden="true">Смотреть проект <i>→</i></span></span></button></li>';
+  }).join('');
+  var items=$$('li',grid),chips=$$('.chip');
+  function updateCount(n){count.textContent='Показано проектов: '+n+' из '+projects.length;}
+  updateCount(projects.length);
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      var f=ch.getAttribute('data-filter'),n=0;
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===ch?'true':'false');});
+      items.forEach(function(li){
+        var show=f==='all'||li.getAttribute('data-cat')===f;
+        li.hidden=!show;
+        if(show){n++;}
+      });
+      updateCount(n);
+    });
+  });
+
+  /* ---------- Модальное окно ---------- */
+  var page=$('#page'),modal=$('#modal'),dialog=$('#dialog'),body=document.body;
+  var planBox=$('#plan'),tip=$('#tip'),ro=$('#readout'),roomsList=$('#rooms-list');
+  var cur=null,lastTrigger=null,closing=false,pinned=null;
+  var RO_DEFAULT='Наведите курсор на помещение или нажмите на него: появятся название и площадь.';
+
+  function planSVG(p){
+    var s=p.scale,bar=5/s,out='';
+    out+='<svg viewBox="0 0 440 316" role="group" aria-label="'+p.planTitle+'. Помещений: '+p.rooms.length+'" focusable="false">';
+    out+='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#141414" stroke-opacity=".2"/></pattern></defs>';
+
+    if(p.yard){
+      out+='<g aria-hidden="true"><rect x="'+p.yard.x+'" y="'+p.yard.y+'" width="'+p.yard.w+'" height="'+p.yard.h+'" fill="url(#hatch)" stroke="#141414" stroke-opacity=".5" stroke-dasharray="5 4"/>'+
+        '<text class="yard" x="'+(p.yard.x+p.yard.w/2)+'" y="'+(p.yard.y+p.yard.h/2)+'">внутренний двор</text></g>';
+    }
+    p.rooms.forEach(function(r,i){
+      out+='<g class="room" data-i="'+i+'" tabindex="0" role="button" aria-label="'+r.name+', '+fmt(r.area)+' м²">'+
+        '<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'"/>'+
+        '<text class="num" x="'+(r.x+r.w/2)+'" y="'+(r.y+r.h/2)+'">'+(i+1)+'</text></g>';
+    });
+    out+='<g aria-hidden="true"><path d="M20 302h'+bar+'M20 296v12M'+(20+bar)+' 296v12" stroke="#141414" stroke-width="1.5" fill="none"/>'+
+      '<text class="scale-txt" x="'+(20+bar+8)+'" y="306">5 м</text></g>';
+    return out+'</svg>';
+  }
+
+  function setActive(i){
+    $$('.room',planBox).forEach(function(g){g.classList.toggle('is-active',+g.getAttribute('data-i')===i);});
+    $$('li',roomsList).forEach(function(li){li.classList.toggle('is-active',+li.getAttribute('data-i')===i);});
+  }
+  function readout(i){
+    ro.textContent='';
+    if(i===null||i<0){ro.textContent=RO_DEFAULT;return;}
+    var r=cur.rooms[i],st=document.createElement('strong');
+    st.textContent=r.name;
+    ro.appendChild(st);
+    ro.appendChild(document.createTextNode(' — '+fmt(r.area)+NB+'м²'));
+  }
+  function showTip(i,pt){
+    var r=cur.rooms[i],b=planBox.getBoundingClientRect();
+    tip.textContent=r.name+' · '+fmt(r.area)+NB+'м²';
+    tip.hidden=false;
+    var x=Math.min(Math.max(pt.x-b.left,90),b.width-90),y=pt.y-b.top;
+    tip.style.left=x+'px';
+
+    tip.style.top=y+'px';
+    tip.classList.toggle('below',y<56);
+  }
+  function show(i,pt){
+    setActive(i);
+    readout(i);
+    if(pt){showTip(i,pt);}else{tip.hidden=true;}
+  }
+  function hide(){
+    tip.hidden=true;
+    if(pinned!==null){setActive(pinned);readout(pinned);}
+    else{setActive(-1);readout(null);}
+  }
+  function roomOf(t){return t&&t.closest?t.closest('.room'):null;}
+  function centerOf(el){var b=el.getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2};}
+
+  function onPointer(e){
+    var g=roomOf(e.target);
+    if(g){show(+g.getAttribute('data-i'),{x:e.clientX,y:e.clientY});}else{hide();}
+  }
+  planBox.addEventListener('pointerover',onPointer);
+  planBox.addEventListener('pointermove',onPointer);
+  planBox.addEventListener('pointerleave',hide);
+  planBox.addEventListener('focusin',function(e){
+    var g=roomOf(e.target);
+    if(g){show(+g.getAttribute('data-i'),centerOf(g));}
+  });
+  planBox.addEventListener('focusout',function(e){
+    if(!roomOf(e.relatedTarget)){hide();}
+  });
+  planBox.addEventListener('click',function(e){
+    var g=roomOf(e.target);
+
+    if(g){pinned=+g.getAttribute('data-i');show(pinned,{x:e.clientX,y:e.clientY});}
+  });
+  planBox.addEventListener('keydown',function(e){
+    var g=roomOf(e.target);
+    if(g&&(e.key==='Enter'||e.key===' ')){
+      e.preventDefault();
+      pinned=+g.getAttribute('data-i');
+      show(pinned,centerOf(g));
+    }
+  });
+  roomsList.addEventListener('mouseover',function(e){
+    var li=e.target.closest('li');
+    if(li){show(+li.getAttribute('data-i'),null);}
+  });
+  roomsList.addEventListener('mouseleave',hide);
+  roomsList.addEventListener('click',function(e){
+    var li=e.target.closest('li');
+    if(li){pinned=+li.getAttribute('data-i');show(pinned,null);}
+  });
+
+  function fillModal(i){
+    var p=projects[i];
+    cur=p;pinned=null;
+    $('#m-index').textContent='Проект '+String(i+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');
+    $('#m-kind').textContent=p.typeLabel;
+    $('#m-title').textContent=p.title;
+    $('#m-desc').textContent=p.desc;
+    $('#m-area').textContent=fmt(p.area)+NB+'м²';
+    $('#m-year').textContent=String(p.year);
+    $('#m-place').textContent=p.place;
+    var media=$('#m-media');
+    media.innerHTML=art(p.scene,'m'+i);
+
+    media.setAttribute('aria-label','Изображение-заглушка: '+p.title);
+    $('#plan-title').textContent=p.planTitle;
+    $('#plan-svg').innerHTML=planSVG(p);
+    roomsList.innerHTML=p.rooms.map(function(r,k){
+      return '<li data-i="'+k+'"><span class="n">'+(k+1)+'</span><span>'+r.name+'</span><span class="a">'+fmt(r.area)+NB+'м²</span></li>';
+    }).join('');
+    tip.hidden=true;
+    readout(null);
+    $('#m-scroll').scrollTop=0;
+  }
+  function lock(on){
+    if(on){
+      var sw=window.innerWidth-document.documentElement.clientWidth;
+      body.style.paddingRight=sw>0?sw+'px':'';
+      body.classList.add('is-locked');
+    }else{
+      body.classList.remove('is-locked');
+      body.style.paddingRight='';
+    }
+  }
+  function openProject(i,trigger){
+    if(closing||!modal.hidden){return;}
+    lastTrigger=trigger;
+    fillModal(i);
+    modal.hidden=false;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    page.toggleAttribute('inert',true);
+    lock(true);
+    dialog.focus({preventScroll:true});
+  }
+  function closeModal(restore){
+
+    if(modal.hidden||closing){return;}
+    closing=true;
+    modal.classList.remove('is-open');
+    page.toggleAttribute('inert',false);
+    lock(false);
+    if(restore!==false&&lastTrigger&&document.contains(lastTrigger)){lastTrigger.focus();}
+    var done=function(){modal.hidden=true;closing=false;};
+    if(reduce.matches){done();}else{setTimeout(done,230);}
+  }
+
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.project');
+    if(b){openProject(+b.getAttribute('data-i'),b);}
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target.closest('[data-close]')){closeModal();}
+  });
+
+  /* ---------- Меню ---------- */
+  var nav=$('#nav'),menuBtn=$('#menu-btn');
+  function setMenu(open){
+    nav.classList.toggle('is-open',open);
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.textContent=open?'Закрыть':'Меню';
+  }
+  menuBtn.addEventListener('click',function(){setMenu(!nav.classList.contains('is-open'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){setMenu(false);}});
+  document.addEventListener('click',function(e){
+    if(nav.classList.contains('is-open')&&!e.target.closest('.site-header')){setMenu(false);}
+  });
+  window.matchMedia('(min-width:821px)').addEventListener('change',function(e){if(e.matches){setMenu(false);}});
+
+
+  /* ---------- Клавиатура ---------- */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(!modal.hidden){e.preventDefault();closeModal();}
+      else if(nav.classList.contains('is-open')){setMenu(false);menuBtn.focus();}
+      return;
+    }
+    if(e.key==='Tab'&&!modal.hidden){
+      var f=$$('button,a[href],[tabindex="0"]',dialog).filter(function(el){return !el.disabled&&el.getClientRects().length>0;});
+      if(!f.length){return;}
+      var first=f[0],last=f[f.length-1],a=document.activeElement;
+      if(e.shiftKey&&(a===first||a===dialog)){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  /* ---------- Форма ---------- */
+  var form=$('#form'),result=$('#result'),out=$('#out'),mail=$('#mail'),st=$('#copy-status');
+  $('#m-cta').addEventListener('click',function(){
+    var p=cur;
+    if(p){
+      $('#f-kind').value=KIND_BY_CAT[p.cat]||'Пока не знаю';
+      $('#f-msg').value='Хочу обсудить проект, близкий к «'+p.title+'».';
+    }
+    closeModal(false);
+    setTimeout(function(){
+      $('#contacts').scrollIntoView({behavior:reduce.matches?'auto':'smooth'});
+      $('#f-name').focus({preventScroll:true});
+    },30);
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+
+    var d=new FormData(form);
+    var name=String(d.get('name')||'').trim(),contact=String(d.get('contact')||'').trim();
+    var kind=String(d.get('kind')||''),msg=String(d.get('msg')||'').trim();
+    var text='Здравствуйте! Меня зовут '+name+'.\nТип проекта: '+kind+'.\n'+(msg?msg+'\n':'')+'Связаться со мной: '+contact+'.';
+    out.value=text;
+    mail.href='mailto:hello@atelier-tiho.example?subject='+encodeURIComponent('Обсудить проект: '+kind)+'&body='+encodeURIComponent(text);
+    st.textContent='';
+    result.hidden=false;
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
+  });
+  $('#copy').addEventListener('click',function(){
+    var fallback=function(){
+      out.focus();
+      out.select();
+      try{
+        if(document.execCommand('copy')){st.textContent='Текст скопирован';}
+        else{st.textContent='Текст выделен: нажмите Ctrl+C, чтобы скопировать.';}
+      }catch(_){st.textContent='Текст выделен: нажмите Ctrl+C, чтобы скопировать.';}
+    };
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(out.value).then(function(){st.textContent='Текст скопирован';},fallback);
+    }else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>

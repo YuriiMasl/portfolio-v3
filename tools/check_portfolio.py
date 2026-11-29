@@ -63,7 +63,7 @@ class PortfolioChecks(unittest.TestCase):
     def test_hero_offers_direct_contact_and_case_browse(self):
         hero = HTML.split('<section class="hero"', 1)[1].split('</section>', 1)[0]
         links = re.findall(r'<a\b[^>]+href="([^"]+)"', hero)
-        self.assertEqual(links, ['#work', 'https://t.me/IOpaWho', '#case-flowers', '#smena', '#luma'])
+        self.assertEqual(links, ['#work', 'https://t.me/IOpaWho', '#case-flowers', '#smena', '#luma', 'work/atelier.html', 'work/nord.html', 'work/ceh.html'])
         self.assertIn('Обсудить проект в Telegram', hero)
         self.assertIn('Смотреть проекты', hero)
         self.assertEqual(hero.count('class="line-in"'), 2)
@@ -92,15 +92,18 @@ class PortfolioChecks(unittest.TestCase):
     def test_case_catalog_selects_each_project(self):
         catalog = HTML.split('<section class="case-index"', 1)[1].split('</section>', 1)[0]
         destinations = re.findall(r'<a class="case-shelf__media" href="([^"]+)"', catalog)
-        self.assertEqual(destinations, ['#case-flowers', '#smena', '#luma'])
+        self.assertEqual(destinations, ['#case-flowers', '#smena', '#luma', 'work/atelier.html', 'work/nord.html', 'work/ceh.html'])
         self.assertIn('assets/lyublyu-hero.webp', catalog)
         self.assertIn('assets/smena-hero.webp', catalog)
         self.assertIn('cases/luma/screenshots/dashboard.jpg', catalog)
+        self.assertIn('assets/atelier-hero.webp', catalog)
+        self.assertIn('assets/nord-hero.webp', catalog)
+        self.assertIn('assets/ceh-hero.webp', catalog)
         self.assertIn('Демо-сайт', catalog)
         self.assertIn('Концепт продукта', catalog)
         # у каждой карточки есть второй вход — живое демо, и оно не спрятано
-        self.assertEqual(catalog.count('data-showroom'), 3)
-        self.assertEqual(catalog.count('class="case-shelf__play"'), 3)
+        self.assertEqual(catalog.count('data-showroom'), 6)
+        self.assertEqual(catalog.count('class="case-shelf__play"'), 6)
 
     def test_live_previews_exist_and_are_lazy(self):
         sources = re.findall(r'data-preview="([^"]+)"', HTML)
@@ -113,7 +116,7 @@ class PortfolioChecks(unittest.TestCase):
         # смотровая объявлена один раз и связана с тремя демо
         self.assertEqual(HTML.count('id="showroom"'), 1)
         demos = re.findall(r'data-demo="(cases/[^"]+)"', HTML)
-        self.assertEqual(sorted(set(demos)), ['cases/luma/', 'cases/lyublyu/', 'cases/smena/'])
+        self.assertEqual(sorted(set(demos)), ['cases/atelier/', 'cases/ceh/', 'cases/luma/', 'cases/lyublyu/', 'cases/nord/', 'cases/smena/'])
         for demo in set(demos):
             self.assertTrue((ROOT / demo / 'index.html').is_file(), demo)
         # ширина макета в смотровой меняется перетаскиванием и с клавиатуры
@@ -170,7 +173,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('id="process"', HTML)
         self.assertIn('id="faq"', HTML)
         self.assertIn('rel="canonical" href="https://yuriimasl.github.io/portfolio-v3/"', HTML)
-        self.assertIn('redesign.css?v=20261120d10', HTML)
+        self.assertIn('redesign.css?v=20261129c', HTML)
         self.assertIn('portfolio-motion.js?v=20261120d8', HTML)
         self.assertNotIn('.reveal', HTML)
         self.assertNotIn('.reveal', REDESIGN)
@@ -206,7 +209,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('href="cases/smena/"', HTML)
         self.assertIn('assets/smena-hero.webp', HTML)
         self.assertIn('assets/smena-mobile.webp', HTML)
-        self.assertIn('три демо-кейса', HTML)
+        self.assertIn('шесть демо-кейсов', HTML)
         self.assertIn('Цветочный салон', HTML)
         self.assertIn('Кофейня и обжарка', HTML)
         self.assertIn('LUMA', HTML)

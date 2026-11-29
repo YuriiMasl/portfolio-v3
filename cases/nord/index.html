@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef1f3">
+<meta name="description" content="НОРД ИНЖИНИРИНГ — промышленное насосное оборудование, клапанные станции, конвейеры и компрессоры.">
+<title>НОРД ИНЖИНИРИНГ — промышленное оборудование</title>
+<style>
+:root{
+  --bg:#eef1f3;
+  --surface:#f8f9fa;
+  --ink:#12171a;
+  --muted:#69747a;
+  --line:#cbd2d6;
+  --accent:#d4551f;
+  --dark:#192126;
+  --mono:"Courier New",monospace;
+  --sans:Arial,Helvetica,sans-serif;
+  --container:1380px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.container{width:min(calc(100% - 64px),var(--container));margin:auto}
+.mono{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.muted{color:var(--muted)}
+.topline{border-bottom:1px solid var(--line)}
+.topline-inner{
+  min-height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.topline-right{display:flex;gap:24px;color:var(--muted)}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(238,241,243,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-symbol{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  background:var(--dark);color:white;
+  font-size:20px;font-weight:900;
+}
+.logo-name{font-weight:900;font-size:15px;letter-spacing:-.04em}
+.logo-name span{display:block;font-size:9px;font-weight:400;letter-spacing:.13em;margin-top:3px}
+nav{display:flex;align-items:center;gap:27px}
+nav a{font-size:12px;color:#465057;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.btn{
+  min-height:46px;
+  padding:0 20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid var(--ink);
+  background:var(--ink);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn-outline{background:transparent;color:var(--ink)}
+.btn-outline:hover{color:white}
+.btn-accent{background:var(--accent);border-color:var(--accent)}
+.btn-accent:hover{background:var(--ink);border-color:var(--ink)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);padding:10px}
+.hero{padding:80px 0 70px;border-bottom:1px solid var(--line)}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:50px;
+  align-items:center;
+}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.dot{width:7px;height:7px;background:var(--accent);border-radius:50%}
+h1{
+  font-size:clamp(40px,4.7vw,69px);
+  line-height:1.0;
+  letter-spacing:-.065em;
+  font-weight:800;
+  margin:34px 0 24px;
+  max-width:700px;
+}
+h1 span{color:var(--accent)}
+.hero-desc{
+  font-size:16px;
+  line-height:1.75;
+  max-width:480px;
+  color:#566168;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-note{
+  margin-top:60px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+}
+.hero-visual{
+  min-height:470px;
+  background:#dfe4e7;
+  border:1px solid #c5cdd1;
+  position:relative;
+  overflow:hidden;
+}
+.hero-visual svg{width:100%;height:100%;min-height:470px;display:block}
+.visual-label{
+  position:absolute;
+  bottom:18px;left:18px;
+  padding:12px 15px;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.visual-label strong{display:block;font-size:12px;margin-top:5px}
+.visual-index{position:absolute;top:18px;right:18px;color:#758087}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--line);
+}
+.stat{padding:28px 25px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border:0}
+.stat-number{font-size:32px;font-weight:800;letter-spacing:-.05em}
+.stat-label{margin-top:7px;color:var(--muted);font-size:11px}
+.section{padding:100px 0;border-bottom:1px solid var(--line)}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:35px;
+  margin-bottom:44px;
+}
+.section-title{
+  font-size:clamp(34px,4vw,55px);
+  letter-spacing:-.06em;
+  line-height:1;
+  margin:15px 0 0;
+  max-width:650px;
+}
+.section-intro{max-width:370px;color:var(--muted);font-size:13px;line-height:1.7}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.category{
+  padding:27px 22px 24px;
+  border-right:1px solid var(--line);
+  min-height:215px;
+  display:flex;
+  flex-direction:column;
+  transition:background .2s;
+  cursor:pointer;
+}
+.category:first-child{padding-left:0}
+.category:last-child{border:0}
+.category:hover{background:#e2e7e9}
+.category svg{width:75px;height:75px;margin-bottom:20px}
+.category h3{font-size:16px;margin:0 0 8px;letter-spacing:-.03em}
+.category p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.category-num{margin-top:auto;padding-top:20px;color:var(--accent)}
+.catalog-section{background:#e5e9eb}
+.filters{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr 1.3fr;
+  gap:10px;
+  margin-bottom:22px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.field label{color:var(--muted)}
+.field select,.field input{
+  height:47px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:var(--bg);
+  padding:0 13px;
+  color:var(--ink);
+  width:100%;
+  min-width:0;
+}
+.catalog-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+.result-count{font-size:12px;color:var(--muted)}
+.clear-filters{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:11px}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.product-card{
+  min-width:0;
+  background:var(--bg);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  transition:border-color .2s,transform .2s;
+}
+.product-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.product-image{
+  height:190px;
+  position:relative;
+  background:#dfe4e7;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.product-image svg{width:100%;height:100%}
+.product-code{position:absolute;top:12px;left:12px;color:#66737a}
+.product-tag{position:absolute;top:12px;right:12px;color:var(--accent)}
+.product-info{padding:18px;display:flex;flex-direction:column;flex:1}
+.product-category{color:var(--muted)}
+.product-info h3{font-size:17px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.035em}
+.product-desc{font-size:11px;color:var(--muted);line-height:1.55;min-height:35px}
+.product-specs{
+  margin:18px 0;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.spec small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.spec strong{font-family:var(--mono);font-size:12px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-weight:800;font-size:15px}
+.price small{display:block;color:var(--muted);font-size:9px;font-weight:400;margin-top:3px}
+.card-actions{display:flex;gap:7px;align-items:center}
+.icon-btn{
+  width:38px;height:38px;
+  border:1px solid var(--line);
+  background:transparent;
+  display:grid;place-items:center;
+  transition:.2s;
+}
+.icon-btn:hover,.icon-btn.active{background:var(--accent);border-color:var(--accent);color:white}
+.details-btn{
+  border:0;background:var(--dark);color:white;
+  height:38px;padding:0 12px;font-size:10px;
+}
+.details-btn:hover{background:var(--accent)}
+.empty-state{padding:60px 20px;text-align:center;border:1px dashed var(--line);color:var(--muted);grid-column:1/-1}
+.compare-bar{
+  position:fixed;
+  z-index:25;
+  bottom:18px;left:50%;
+  transform:translateX(-50%) translateY(150%);
+  width:min(calc(100% - 32px),700px);
+  padding:14px 18px;
+  background:var(--dark);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  box-shadow:0 12px 40px #0003;
+  transition:transform .3s;
+}
+.compare-bar.visible{transform:translateX(-50%) translateY(0)}
+.compare-info strong{display:block;font-size:13px}
+.compare-info span{font-size:10px;color:#aab5bb}
+.compare-bar .btn{min-height:39px;font-size:10px}
+.comparison-section{display:none}
+.comparison-section.visible{display:block}
+.comparison-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.compare-table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}
+.compare-table th,.compare-table td{padding:16px;border-bottom:1px solid var(--line);font-size:12px}
+.compare-table th{background:#e2e7e9}
+.compare-table th:first-child,.compare-table td:first-child{width:22%;color:var(--muted)}
+.compare-table .different{background:#f8e9e1;color:#9e3b15;font-weight:700}
+.compare-table button{background:none;border:0;color:var(--accent);font-size:11px}
+.comparison-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px}
+.solutions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.solution{
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  padding:25px;
+  min-height:310px;
+  display:flex;flex-direction:column;
+  transition:.2s;
+}
+.solution-art{
+  position:absolute;
+  right:-14px;
+  bottom:42px;
+  width:190px;
+  height:130px;
+  opacity:.45;
+  pointer-events:none;
+}
+.solution-art *{vector-effect:non-scaling-stroke}
+.solution:hover{border-color:var(--accent);background:#e5e9eb}
+.solution-number{color:var(--accent)}
+.solution h3{font-size:23px;letter-spacing:-.05em;margin:40px 0 13px}
+.solution p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.solution-link{margin-top:auto;padding-top:28px;font-size:11px;font-weight:700}
+.solution-link span{color:var(--accent);margin-left:8px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.process-item{padding:24px 20px;border-right:1px solid var(--line)}
+.process-item:first-child{padding-left:0}
+.process-item:last-child{border:0}
+.process-item h3{font-size:14px;margin:28px 0 10px}
+.process-item p{font-size:11px;color:var(--muted);line-height:1.7}
+.contact-section{background:var(--dark);color:#f3f5f5}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.contact-section .muted{color:#aab5bb}
+.contact-section .section-title{max-width:550px}
+.contact-text{font-size:14px;line-height:1.8;color:#b9c1c5;max-width:430px;margin-top:25px}
+.contact-form{border-top:1px solid #465158;padding-top:25px}
+.contact-form .field{margin-bottom:17px}
+.contact-form .field label{color:#aab5bb}
+.contact-form input,.contact-form select{
+  background:transparent;color:white;border:0;border-bottom:1px solid #657078;
+  padding:12px 0;height:45px;
+}
+.contact-form select option{background:var(--dark);color:white}
+.contact-form .btn{width:100%;margin-top:10px}
+.form-note{font-size:10px;color:#9daab0;line-height:1.6;margin-top:15px}
+footer{padding:28px 0;background:#11191e;color:#aab5bb}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-brand{color:white;font-weight:800;font-size:14px}
+.footer-note{font-size:11px}
+.footer-bottom{border-top:1px solid #354047;margin-top:24px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;font-size:10px}
+.modal-backdrop{
+  display:none;
+  position:fixed;inset:0;
+  z-index:50;
+  background:#10171bd9;
+  padding:20px;
+  align-items:center;justify-content:center;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--bg);
+  width:min(950px,100%);
+  max-height:90vh;
+  overflow:auto;
+  position:relative;
+  border:1px solid var(--line);
+}
+.modal-close{
+  position:absolute;right:15px;top:15px;
+  z-index:2;
+  width:40px;height:40px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  font-size:22px;
+}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr}
+.modal-art{background:#dfe4e7;min-height:440px;display:grid;place-items:center}
+.modal-art svg{width:100%;height:100%}
+.modal-content{padding:42px}
+.modal-content h2{font-size:32px;line-height:1.1;letter-spacing:-.05em;margin:14px 0}
+.modal-content>p{font-size:13px;line-height:1.7;color:var(--muted)}
+.modal-specs{margin:25px 0;border-top:1px solid var(--line)}
+.modal-spec-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.modal-spec-row span:first-child{color:var(--muted)}
+.modal-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.toast{
+  position:fixed;z-index:100;bottom:25px;right:25px;
+  background:var(--dark);color:white;padding:14px 20px;
+  font-size:12px;opacity:0;transform:translateY(15px);
+  transition:.25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){
+  nav{gap:15px}
+  nav a{font-size:11px}
+  .hero-grid{gap:25px}
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:767px){
+  .topline{display:none}
+  .container{width:calc(100% - 36px)}
+  .topline-inner{font-size:9px}
+  .topline-right{gap:10px}
+  .header-inner{height:66px}
+  .logo-symbol{width:34px;height:34px}
+  .logo-name{font-size:13px}
+  nav{
+    display:none;
+    position:absolute;
+    top:65px;left:0;right:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:20px;
+    flex-direction:column;align-items:stretch;
+    gap:0;
+  }
+  nav.open{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .header-inner>.btn{margin-left:auto;min-height:40px;padding:0 12px;font-size:10px;white-space:nowrap}
+  .menu-toggle{display:block}
+  .hero{padding:53px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  h1{font-size:clamp(40px,11vw,57px);margin:25px 0 20px}
+  .hero-desc{font-size:14px}
+  .hero-note{margin-top:30px;font-size:10px}
+  .hero-visual,.hero-visual svg{min-height:300px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 12px;border-bottom:1px solid var(--line)}
+  .stat:nth-child(odd){padding-left:0}
+  .stat:nth-child(even){border-right:0}
+  .stat-number{font-size:27px}
+  .section{padding:65px 0}
+  .section-head{display:block;margin-bottom:30px}
+  .section-title{font-size:39px}
+  .section-intro{margin-top:18px;font-size:12px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .category{padding:18px 12px;min-height:190px;border-bottom:1px solid var(--line)}
+  .category:first-child{padding-left:12px}
+  .category:nth-child(2){border-right:0}
+  .category:nth-child(3){padding-left:12px;border-bottom:0}
+  .category:nth-child(4){border-right:0;border-bottom:0}
+  .category svg{width:60px;height:60px}
+  .category h3{font-size:14px}
+  .filters{grid-template-columns:1fr 1fr;gap:10px}
+  .field label{font-size:9px}
+  .field select,.field input{font-size:11px;padding:0 8px}
+  .products-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .product-image{height:140px}
+  .product-info{padding:11px}
+  .product-info h3{font-size:14px}
+  .product-desc{font-size:10px}
+  .product-specs{gap:7px;margin:12px 0;padding:10px 0}
+  .spec strong{font-size:10px}
+  .price{font-size:13px}
+  .details-btn{padding:0 8px;font-size:9px}
+  .icon-btn{width:32px;height:34px}
+  .solutions{grid-template-columns:1fr}
+  .solution{min-height:230px;padding:22px}
+  .solution h3{margin:25px 0 12px}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-item{padding:20px 12px;border-bottom:1px solid var(--line)}
+  .process-item:nth-child(odd){padding-left:0}
+  .process-item:nth-child(even){border-right:0}
+  .contact-grid{grid-template-columns:1fr;gap:35px}
+  .contact-section .section-title{font-size:39px}
+  .footer-inner,.footer-bottom{align-items:flex-start;flex-direction:column}
+  .modal-backdrop{padding:10px}
+  .modal{max-height:94vh}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-art{min-height:230px;max-height:260px}
+  .modal-content{padding:25px}
+  .modal-content h2{font-size:25px}
+  .comparison-actions{align-items:flex-start;flex-direction:column}
+  .compare-bar{padding:12px}
+  .compare-info strong{font-size:11px}
+  .compare-bar .btn{padding:0 10px}
+}
+@media(max-width:420px){
+  .container{width:calc(100% - 28px)}
+  .header-inner>.btn{display:none}
+  .products-grid{gap:7px}
+  .product-image{height:125px}
+  .product-info{padding:9px}
+  .product-info h3{font-size:13px}
+  .product-bottom{gap:4px}
+  .details-btn{padding:0 7px;font-size:8px}
+  .price{font-size:12px}
+  .card-actions{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topline">
+  <div class="container topline-inner mono">
+    <span>Промышленное оборудование / Россия</span>
+    <div class="topline-right">
+      <span>Каталог 2026</span>
+      <span>Демо-проект</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="НОРД ИНЖИНИРИНГ — главная">
+      <div class="logo-symbol">N.</div>
+      <div class="logo-name">НОРД ИНЖИНИРИНГ<span class="mono">INDUSTRIAL SYSTEMS</span></div>
+    </a>
+    <nav id="navigation">
+      <a href="#categories">Направления</a>
+      <a href="#catalog">Оборудование</a>
+      <a href="#solutions">Решения</a>
+      <a href="#process">Процесс</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#contacts" class="btn">Запросить КП <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow mono"><span class="dot"></span> Инженерные решения для промышленности</div>
+        <h1>Оборудование для производств, которые <span>не любят простоев</span></h1>
+        <p class="hero-desc">Подбираем насосные системы, промышленную арматуру и оборудование для стабильной работы производственных процессов.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-accent">Смотреть оборудование <span>↘</span></a>
+          <a href="#solutions" class="btn btn-outline">Подбор по задаче</a>
+        </div>
+        <div class="hero-note mono">
+          <span>Инженерный подход<br>к промышленным задачам</span>
+          <span>01 — 04 / 2026</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="visual-index mono">FIG. 001 / ENGINEERING</span>
+        <svg viewBox="0 0 700 520" role="img" aria-label="Инженерный чертёж промышленного насосного агрегата">
+          <defs>
+            <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M25 0H0V25" fill="none" stroke="#bac4ca" stroke-width=".7"/>
+            </pattern>
+            <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#73818a"/><stop offset=".5" stop-color="#d0d7db"/><stop offset="1" stop-color="#6b7880"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="520" fill="url(#grid)"/>
+          <g stroke="#829099" fill="none" stroke-width="1">
+            <path d="M70 440H630M90 90V460M610 90V460"/>
+            <path d="M150 80H550M150 74V86M550 74V86"/>
+            <path d="M150 80L165 75M150 80L165 85M550 80L535 75M550 80L535 85"/>
+            <path d="M115 170V350M109 170H121M109 350H121"/>
+            <path d="M115 170L110 184M115 170L120 184M115 350L110 336M115 350L120 336"/>
+          </g>
+          <g stroke="#d4551f" fill="none" stroke-width="1.5">
+            <path d="M190 215L105 145H55"/>
+            <circle cx="190" cy="215" r="3" fill="#d4551f"/>
+            <path d="M485 160L585 105H640"/>
+            <circle cx="485" cy="160" r="3" fill="#d4551f"/>
+            <path d="M450 365L560 430H645"/>
+            <circle cx="450" cy="365" r="3" fill="#d4551f"/>
+          </g>
+          <g fill="#697780" font-family="Courier New" font-size="10">
+            <text x="54" y="132">INLET / DN100</text>
+            <text x="540" y="94">OUTLET</text>
+            <text x="560" y="449">MOTOR UNIT</text>
+            <text x="300" y="68" text-anchor="middle">1200 MM</text>
+            <text x="84" y="266" transform="rotate(-90 84 266)">850 MM</text>
+            <text x="60" y="490">NORD / PUMP SERIES 04</text>
+            <text x="610" y="490" text-anchor="end">SCHEMATIC VIEW</text>
+          </g>
+          <g stroke="#35434b" stroke-width="3" fill="url(#metal)">
+            <path d="M170 332H500V375H170Z"/>
+            <path d="M200 375V398H230V375M445 375V398H475V375"/>
+            <rect x="250" y="245" width="200" height="95" rx="8"/>
+            <path d="M280 245V215H420V245"/>
+            <path d="M305 215V193H395V215"/>
+            <circle cx="350" cy="292" r="54" fill="#c1cbd0"/>
+            <circle cx="350" cy="292" r="37" fill="#74838b"/>
+            <circle cx="350" cy="292" r="13" fill="#d9e0e3"/>
+            <path d="M350 279C370 264 383 276 379 291C376 308 359 316 350 305Z" fill="#d0d7db"/>
+            <path d="M350 305C331 322 317 307 323 291C328 278 341 271 350 279Z" fill="#d0d7db"/>
+            <path d="M350 279C345 255 364 251 375 265C385 278 375 291 365 292Z" fill="#d0d7db"/>
+            <rect x="445" y="267" width="100" height="55" rx="4"/>
+            <path d="M450 276L540 276M450 313H540"/>
+            <path d="M545 280H578V310H545Z"/>
+            <path d="M580 280V310"/>
+            <path d="M220 280H250V305H220Z"/>
+            <path d="M220 286H185V300H220"/>
+            <path d="M450 215H485V245H450Z"/>
+            <path d="M485 220V240"/>
+          </g>
+          <g fill="none" stroke="#35434b" stroke-width="2">
+            <path d="M260 245V190H305V215"/>
+            <path d="M395 215V190H440V245"/>
+            <path d="M300 340V360M400 340V360"/>
+            <path d="M290 360H410"/>
+            <path d="M350 238V245"/>
+          </g>
+          <g stroke="#829099" stroke-dasharray="4 5" fill="none">
+            <path d="M350 100V430M130 292H570"/>
+          </g>
+          <g fill="#d4551f">
+            <circle cx="350" cy="292" r="3"/>
+            <circle cx="170" cy="353" r="3"/>
+            <circle cx="500" cy="353" r="3"/>
+          </g>
+        </svg>
+        <div class="visual-label">
+          <span class="mono muted">TECHNICAL DRAWING / 001</span>
+          <strong>Центробежный насосный агрегат</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat"><div class="stat-number">04</div><div class="stat-label">Направления оборудования</div></div>
+    <div class="stat"><div class="stat-number">08</div><div class="stat-label">Моделей в демокаталоге</div></div>
+    <div class="stat"><div class="stat-number">24/7</div><div class="stat-label">Ориентация на работу без простоев</div></div>
+    <div class="stat"><div class="stat-number">01</div><div class="stat-label">Инженерный подход</div></div>
+  </div>
+</div>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono muted">01 / НАПРАВЛЕНИЯ</div>
+        <h2 class="section-title">Инженерия в четырёх направлениях</h2>
+      </div>
+      <p class="section-intro">Оборудование для производственных линий, инженерных коммуникаций и технологических процессов.</p>
+    </div>
+    <div class="categories">
+      <article class="category" data-category="pumps">
+        <svg viewBox="0 0 100 90" fill="none" stroke="#26353d" stroke-width="2">
+          <rect x="14" y="42" width="72" height="26"/>
+          <circle cx="42" cy="42" r="24"/>
+          <circle cx="42" cy="42" r="12"/>
+          <path d="M42 30L48 42L42 54L36 42Z" fill="#d4551f" stroke="none"/>
+          <path d="M65 48H94M22 68V77M76 68V77"/>
+          <path d="M25 18H59V10H25Z"/>
+        </svg>
+        <h3>Насосное оборудование</h3>
+        <p>Центробежные и многоступенчатые насосы для технологических систем.</p>
+        <span class="category-num mono">01 / PUMPS</span>
+      </article>
+      <article class="category" data-category="valves">
+        <svg viewBox="0 0 100 90" fill="none" stroke="#26353d" stroke-width="2">
+          <path d="M10 44H90M20 30V58M80 30V58"/>
+          <path d="M30 30L50 44L30 58ZM70 30L50 44L70 58Z" fill="#d4551f"/>
+          <rect x="42" y="12" width="16" height="18"/>
+          <path d="M34 12H66M50 12V5M20 58V70H80V58"/>
+          <circle cx="50" cy="44" r="5"/>
+        </svg>
+        <h3>Клапанные станции</h3>
+        <p>Регулирование потока, контроль давления и управление средой.</p>
+        <span class="category-num mono">02 / VALVES</span>
+      </article>
+      <article class="category" data-category="conveyors">
+        <svg viewBox="0 0 100 90" fill="none" stroke="#26353d" stroke-width="2">
+          <path d="M10 30L83 30L92 48L19 48Z" fill="#d3dade"/>
+          <circle cx="22" cy="49" r="8"/><circle cx="81" cy="49" r="8"/>
+          <path d="M22 57V76M81 57V76M13 76H90"/>
+          <rect x="34" y="13" width="15" height="15" fill="#d4551f"/>
+          <rect x="56" y="13" width="15" height="15"/>
+        </svg>
+        <h3>Конвейерные системы</h3>
+        <p>Транспортировка материалов и интеграция в производственные линии.</p>
+        <span class="category-num mono">03 / CONVEYORS</span>
+      </article>
+      <article class="category" data-category="compressors">
+        <svg viewBox="0 0 100 90" fill="none" stroke="#26353d" stroke-width="2">
+          <rect x="12" y="32" width="76" height="39" rx="5" fill="#d3dade"/>
+          <rect x="25" y="18" width="45" height="14"/>
+          <circle cx="49" cy="50" r="13"/>
+          <circle cx="49" cy="50" r="5" fill="#d4551f"/>
+          <path d="M49 37V63M36 50H62M18 71V79M80 71V79M12 79H88"/>
+          <path d="M70 23H83V38"/>
+        </svg>
+        <h3>Компрессорное оборудование</h3>
+        <p>Системы сжатого воздуха для производственных процессов.</p>
+        <span class="category-num mono">04 / COMPRESSORS</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section catalog-section" id="catalog">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono muted">02 / КАТАЛОГ</div>
+        <h2 class="section-title">Оборудование под конкретные задачи</h2>
+      </div>
+      <p class="section-intro">Изучите характеристики, отберите подходящие модели и сравните параметры перед запросом коммерческого предложения.</p>
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label class="mono" for="categoryFilter">Категория</label>
+        <select id="categoryFilter">
+          <option value="all">Все категории</option>
+          <option value="pumps">Насосы</option>
+          <option value="valves">Клапанные станции</option>
+          <option value="conveyors">Конвейеры</option>
+          <option value="compressors">Компрессоры</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="mono" for="powerFilter">Мощность</label>
+        <select id="powerFilter">
+          <option value="all">Любая мощность</option>
+          <option value="low">До 15 кВт</option>
+          <option value="medium">15–75 кВт</option>
+          <option value="high">Более 75 кВт</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="mono" for="applicationFilter">Применение</label>
+        <select id="applicationFilter">
+          <option value="all">Все применения</option>
+          <option value="water">Водоснабжение</option>
+          <option value="process">Технологические линии</option>
+          <option value="air">Пневмосистемы</option>
+          <option value="material">Транспортировка сырья</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="mono" for="searchInput">Поиск по названию</label>
+        <input id="searchInput" type="search" placeholder="Например, NORD P-100">
+      </div>
+    </div>
+
+    <div class="catalog-toolbar">
+      <span class="result-count mono" id="resultCount" aria-live="polite">Найдено: 8 моделей</span>
+      <button class="clear-filters" id="clearFilters">Сбросить фильтры ↗</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<section class="section comparison-section" id="comparison">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono muted">03 / СРАВНЕНИЕ</div>
+        <h2 class="section-title">Сравнение оборудования</h2>
+      </div>
+      <p class="section-intro">Различающиеся характеристики выделены цветом. Это поможет быстрее определить подходящую модель.</p>
+    </div>
+    <div class="comparison-wrap">
+      <table class="compare-table" id="compareTable"></table>
+    </div>
+    <div class="comparison-actions">
+      <button class="btn btn-outline" id="clearCompare">Очистить сравнение</button>
+      <button class="btn btn-accent" id="compareQuote">Запросить КП на выбранные модели ↗</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono muted">04 / ПОДБОР ПО ЗАДАЧЕ</div>
+        <h2 class="section-title">Начните с производственной задачи</h2>
+      </div>
+      <p class="section-intro">Не обязательно знать артикул оборудования. Выберите сценарий — каталог покажет подходящие направления.</p>
+    </div>
+    <div class="solutions">
+      <article class="solution">
+        <span class="mono solution-number">01 / WATER</span>
+        <h3>Перекачка жидкостей</h3>
+        <p>Оборудование для подачи воды, технологических жидкостей и циркуляционных систем.</p>
+        <svg class="solution-art" viewBox="0 0 190 130" fill="none" stroke="#465057" aria-hidden="true">
+          <path d="M8 92h44l12-12h20v24H64L52 92H8"/>
+          <circle cx="104" cy="92" r="26"/>
+          <circle cx="104" cy="92" r="12" stroke="#d4551f"/>
+          <path d="M130 92h32v-22h20"/>
+          <path d="M150 70v-14M142 56h16"/>
+          <path d="M8 30h30v18H8zM38 39h45"/>
+        </svg>
+        <a href="#catalog" class="solution-link" data-solution="water">Подобрать оборудование <span>↗</span></a>
+      </article>
+      <article class="solution">
+        <span class="mono solution-number">02 / AIR</span>
+        <h3>Сжатый воздух</h3>
+        <p>Компрессоры и элементы пневмосистем для обеспечения производственных линий.</p>
+        <svg class="solution-art" viewBox="0 0 190 130" fill="none" stroke="#465057" aria-hidden="true">
+          <rect x="18" y="46" width="92" height="46" rx="23"/>
+          <circle cx="138" cy="52" r="18"/>
+          <path d="M138 52v-9M138 52l7 4" stroke="#d4551f"/>
+          <path d="M110 69h34v22h18"/>
+          <path d="M18 92v14M110 92v14"/>
+          <path d="M64 46V30h22"/>
+        </svg>
+        <a href="#catalog" class="solution-link" data-solution="air">Подобрать оборудование <span>↗</span></a>
+      </article>
+      <article class="solution">
+        <span class="mono solution-number">03 / MATERIAL</span>
+        <h3>Транспортировка сырья</h3>
+        <p>Конвейерные системы для перемещения материалов между технологическими этапами.</p>
+        <svg class="solution-art" viewBox="0 0 190 130" fill="none" stroke="#465057" aria-hidden="true">
+          <path d="M12 88h166"/>
+          <path d="M20 96l14-8M44 96l14-8M68 96l14-8M92 96l14-8M116 96l14-8M140 96l14-8M164 96l10-8"/>
+          <circle cx="34" cy="112" r="8"/><circle cx="98" cy="112" r="8"/><circle cx="162" cy="112" r="8"/>
+          <rect x="58" y="66" width="28" height="22" fill="#d4551f" stroke="none" opacity=".8"/>
+          <rect x="120" y="66" width="28" height="22"/>
+        </svg>
+        <a href="#catalog" class="solution-link" data-solution="material">Подобрать оборудование <span>↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="mono muted">05 / ПРОЦЕСС РАБОТЫ</div>
+        <h2 class="section-title">От задачи до комплектации</h2>
+      </div>
+      <p class="section-intro">Последовательный подход к подбору оборудования с учётом условий эксплуатации.</p>
+    </div>
+    <div class="process-grid">
+      <article class="process-item">
+        <span class="mono muted">STEP / 01</span>
+        <h3>Изучение задачи</h3>
+        <p>Определяем рабочую среду, производительность и требования к системе.</p>
+      </article>
+      <article class="process-item">
+        <span class="mono muted">STEP / 02</span>
+        <h3>Подбор модели</h3>
+        <p>Сопоставляем характеристики оборудования с условиями эксплуатации.</p>
+      </article>
+      <article class="process-item">
+        <span class="mono muted">STEP / 03</span>
+        <h3>Комплектация</h3>
+        <p>Формируем состав оборудования и необходимые технические параметры.</p>
+      </article>
+      <article class="process-item">
+        <span class="mono muted">STEP / 04</span>
+        <h3>Коммерческое предложение</h3>
+        <p>Подготавливаем состав поставки и предварительные условия сотрудничества.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contacts">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="mono muted">06 / ОБСУДИТЬ ПРОЕКТ</div>
+        <h2 class="section-title">Найдём решение для вашего производства</h2>
+        <p class="contact-text">Опишите задачу или выберите оборудование из каталога. Подготовьте исходные данные — это поможет точнее определить требования к системе.</p>
+        <div class="hero-note mono" style="border-color:#465158">
+          <span>НОРД ИНЖИНИРИНГ<br>Industrial equipment</span>
+          <span>REQUEST / 001</span>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label class="mono" for="contactName">Ваше имя</label>
+          <input type="text" id="contactName" placeholder="Как к вам обращаться" required maxlength="80">
+        </div>
+        <div class="field">
+          <label class="mono" for="contactCompany">Компания</label>
+          <input type="text" id="contactCompany" placeholder="Название предприятия" maxlength="100">
+        </div>
+        <div class="field">
+          <label class="mono" for="contactNeed">Что требуется?</label>
+          <select id="contactNeed">
+            <option value="Подбор оборудования">Подбор оборудования</option>
+            <option value="Запрос коммерческого предложения">Коммерческое предложение</option>
+            <option value="Комплектация производственной линии">Комплектация линии</option>
+            <option value="Техническая консультация">Техническая консультация</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mono" for="contactComment">Комментарий</label>
+          <input type="text" id="contactComment" placeholder="Кратко опишите задачу" maxlength="300">
+        </div>
+        <button class="btn btn-accent" type="submit">Сформировать запрос ↗</button>
+        <p class="form-note">Нажимая кнопку, вы сформируете сообщение в Telegram. Данные не отправляются на сервер и не сохраняются сайтом.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">НОРД ИНЖИНИРИНГ <span class="mono">/ INDUSTRIAL SYSTEMS</span></div>
+      <div class="footer-note">Демо-каталог. Характеристики и цены условные</div>
+    </div>
+    <div class="footer-bottom mono">
+      <span>© 2026 НОРД ИНЖИНИРИНГ</span>
+      <span>ENGINEERED FOR INDUSTRY</span>
+    </div>
+  </div>
+</footer>
+
+<div class="compare-bar" id="compareBar">
+  <div class="compare-info">
+    <strong id="compareBarTitle">Выбрано 0 моделей</strong>
+    <span>Можно сравнить от 2 до 3 позиций</span>
+  </div>
+  <button class="btn btn-accent" id="openCompare">Сравнить ↗</button>
+</div>
+
+<div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+    <div class="modal-grid">
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-content">
+        <span class="mono muted" id="modalCode"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-buttons">
+          <button class="btn btn-accent" id="modalCompare">В сравнение +</button>
+          <button class="btn btn-outline" id="modalQuote">Запросить КП ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const categoryNames = {
+  pumps: "Насосное оборудование",
+  valves: "Клапанные станции",
+  conveyors: "Конвейерные системы",
+  compressors: "Компрессорное оборудование"
+};
+
+const products = [
+  {
+    id:"P-100",
+    name:"NORD P-100",
+    category:"pumps",
+    description:"Центробежный насос для систем промышленного водоснабжения.",
+    power:7.5,
+    powerLabel:"7,5 кВт",
+    application:["water","process"],
+    applicationLabel:"Водоснабжение",
+    flow:"42 м³/ч",
+    pressure:"38 м",
+    voltage:"380 В",
+    connection:"DN80",
+    weight:"96 кг",
+    material:"Нержавеющая сталь",
+    price:185000,
+    image:"pump"
+  },
+  {
+    id:"P-240",
+    name:"NORD P-240",
+    category:"pumps",
+    description:"Многоступенчатый насос для технологических систем повышенного давления.",
+    power:22,
+    powerLabel:"22 кВт",
+    application:["water","process"],
+    applicationLabel:"Технологические линии",
+    flow:"68 м³/ч",
+    pressure:"92 м",
+    voltage:"380 В",
+    connection:"DN100",
+    weight:"184 кг",
+    material:"Чугун / сталь",
+    price:348000,
+    image:"pump"
+  },
+  {
+    id:"V-310",
+    name:"NORD V-310",
+    category:"valves",
+    description:"Автоматизированная клапанная станция для управления потоком.",
+    power:5.5,
+    powerLabel:"5,5 кВт",
+    application:["process","water"],
+    applicationLabel:"Технологические линии",
+    flow:"55 м³/ч",
+    pressure:"16 бар",
+    voltage:"380 В",
+    connection:"DN100",
+    weight:"128 кг",
+    material:"Сталь",
+    price:265000,
+    image:"valve"
+  },
+  {
+    id:"V-420",
+    name:"NORD V-420",
+    category:"valves",
+    description:"Регулирующая станция с приводом для промышленных коммуникаций.",
+    power:15,
+    powerLabel:"15 кВт",
+    application:["process"],
+    applicationLabel:"Технологические линии",
+    flow:"110 м³/ч",
+    pressure:"25 бар",
+    voltage:"380 В",
+    connection:"DN150",
+    weight:"205 кг",
+    material:"Нержавеющая сталь",
+    price:425000,
+    image:"valve"
+  },
+  {
+    id:"C-510",
+    name:"NORD C-510",
+    category:"conveyors",
+    description:"Ленточный конвейер для транспортировки сыпучих материалов.",
+    power:11,
+    powerLabel:"11 кВт",
+    application:["material","process"],
+    applicationLabel:"Транспортировка сырья",
+    flow:"120 т/ч",
+    pressure:"—",
+    voltage:"380 В",
+    connection:"Лента 650 мм",
+    weight:"620 кг",
+    material:"Сталь",
+    price:590000,
+    image:"conveyor"
+  },
+  {
+    id:"C-720",
+    name:"NORD C-720",
+    category:"conveyors",
+    description:"Усиленная конвейерная система для производственных линий.",
+    power:45,
+    powerLabel:"45 кВт",
+    application:["material"],
+    applicationLabel:"Транспортировка сырья",
+    flow:"280 т/ч",
+    pressure:"—",
+    voltage:"380 В",
+    connection:"Лента 1000 мм",
+    weight:"1450 кг",
+    material:"Сталь",
+    price:980000,
+    image:"conveyor"
+  },
+  {
+    id:"K-800",
+    name:"NORD K-800",
+    category:"compressors",
+    description:"Винтовой компрессор для централизованных пневмосистем.",
+    power:30,
+    powerLabel:"30 кВт",
+    application:["air","process"],
+    applicationLabel:"Пневмосистемы",
+    flow:"4,2 м³/мин",
+    pressure:"10 бар",
+    voltage:"380 В",
+    connection:"G 1½",
+    weight:"580 кг",
+    material:"Сталь",
+    price:740000,
+    image:"compressor"
+  },
+  {
+    id:"K-950",
+    name:"NORD K-950",
+    category:"compressors",
+    description:"Промышленный компрессор высокой производительности.",
+    power:90,
+    powerLabel:"90 кВт",
+    application:["air"],
+    applicationLabel:"Пневмосистемы",
+    flow:"12,5 м³/мин",
+    pressure:"12 бар",
+    voltage:"380 В",
+    connection:"G 2",
+    weight:"1280 кг",
+    material:"Сталь",
+    price:1380000,
+    image:"compressor"
+  }
+];
+
+const drawings = {
+  pump: `
+  <svg viewBox="0 0 360 260" role="img" aria-label="Чертёж центробежного насоса">
+    <defs><pattern id="pgrid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#c3cdd2" stroke-width=".6"/></pattern></defs>
+    <rect width="360" height="260" fill="url(#pgrid)"/>
+    <g fill="none" stroke="#34434b" stroke-width="2.5">
+      <path d="M35 185H325M50 180V202M300 180V202"/>
+      <rect x="100" y="126" width="160" height="55" rx="5" fill="#c5cfd4"/>
+      <circle cx="132" cy="126" r="46" fill="#aebbc2"/>
+      <circle cx="132" cy="126" r="26"/>
+      <path d="M132 100L144 126L132 152L120 126Z" fill="#d4551f" stroke="none"/>
+      <rect x="245" y="137" width="65" height="32" rx="3"/>
+      <path d="M260 137V110H300V137M280 110V95"/>
+      <path d="M86 80H178V100H86Z"/>
+      <path d="M112 80V65H150V80"/>
+      <path d="M132 65V50"/>
+      <path d="M100 181V190H260V181"/>
+    </g>
+    <g stroke="#d4551f" fill="none"><path d="M130 80L75 35H20"/><circle cx="130" cy="80" r="3" fill="#d4551f"/><path d="M280 110L320 60H345"/></g>
+    <g fill="#64747c" font-family="Courier New" font-size="9"><text x="12" y="25">INLET</text><text x="306" y="48">OUTLET</text><text x="180" y="232" text-anchor="middle">PUMP UNIT / SCHEMATIC</text></g>
+  </svg>`,
+  valve: `
+  <svg viewBox="0 0 360 260" role="img" aria-label="Чертёж клапанной станции">
+    <defs><pattern id="vgrid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#c3cdd2" stroke-width=".6"/></pattern></defs>
+    <rect width="360" height="260" fill="url(#vgrid)"/>
+    <g stroke="#34434b" stroke-width="2.5" fill="none">
+      <path d="M35 160H325M55 150V170M305 150V170"/>
+      <path d="M85 160V115H275V160"/>
+      <path d="M110 115V90H250V115"/>
+      <path d="M110 90L180 130L250 90L180 50Z" fill="#c5cfd4"/>
+      <path d="M180 50V25M145 25H215"/>
+      <circle cx="180" cy="25" r="9" fill="#d4551f"/>
+      <rect x="65" y="175" width="230" height="12"/>
+      <path d="M90 187V205M270 187V205"/>
+      <rect x="120" y="130" width="35" height="30"/>
+      <rect x="205" y="130" width="35" height="30"/>
+    </g>
+    <g stroke="#d4551f" fill="none"><path d="M180 25L270 20H330"/><circle cx="180" cy="25" r="3" fill="#d4551f"/></g>
+    <g fill="#64747c" font-family="Courier New" font-size="9"><text x="275" y="15">ACTUATOR</text><text x="180" y="235" text-anchor="middle">VALVE STATION / SCHEMATIC</text></g>
+  </svg>`,
+  conveyor: `
+  <svg viewBox="0 0 360 260" role="img" aria-label="Чертёж ленточного конвейера">
+    <defs><pattern id="cgrid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#c3cdd2" stroke-width=".6"/></pattern></defs>
+    <rect width="360" height="260" fill="url(#cgrid)"/>
+    <g stroke="#34434b" stroke-width="2.5" fill="none">
+      <path d="M40 95L295 55L320 90L65 135Z" fill="#c4cdd2"/>
+      <circle cx="58" cy="115" r="18" fill="#aebbc2"/>
+      <circle cx="305" cy="73" r="18" fill="#aebbc2"/>
+      <path d="M58 133V195M305 91V155M45 195H320"/>
+      <path d="M95 130V180M265 104V150"/>
+      <path d="M80 180H120M245 150H285"/>
+      <path d="M115 88L130 105M155 81L170 99M195 74L210 93M235 68L250 86"/>
+      <rect x="35" y="190" width="45" height="25" fill="#d4551f"/>
+    </g>
+    <g stroke="#d4551f" fill="none"><path d="M58 95L30 45H12"/><circle cx="58" cy="95" r="3" fill="#d4551f"/></g>
+    <g fill="#64747c" font-family="Courier New" font-size="9"><text x="10" y="35">DRIVE</text><text x="180" y="235" text-anchor="middle">CONVEYOR / SCHEMATIC</text></g>
+  </svg>`,
+  compressor: `
+  <svg viewBox="0 0 360 260" role="img" aria-label="Чертёж промышленного компрессора">
+    <defs><pattern id="kgrid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#c3cdd2" stroke-width=".6"/></pattern></defs>
+    <rect width="360" height="260" fill="url(#kgrid)"/>
+    <g stroke="#34434b" stroke-width="2.5" fill="none">
+      <rect x="60" y="105" width="245" height="85" rx="5" fill="#c4cdd2"/>
+      <rect x="90" y="75" width="145" height="30" fill="#aebbc2"/>
+      <rect x="120" y="35" width="85" height="40" fill="#c4cdd2"/>
+      <circle cx="163" cy="55" r="18"/>
+      <path d="M163 37V73M145 55H181"/>
+      <circle cx="275" cy="147" r="19"/>
+      <circle cx="275" cy="147" r="7" fill="#d4551f"/>
+      <path d="M80 190V205M280 190V205M65 205H300"/>
+      <path d="M90 125H235M90 139H235M90 153H235"/>
+      <path d="M305 120H330V160H305"/>
+      <path d="M120 105V95M210 105V95"/>
+    </g>
+    <g stroke="#d4551f" fill="none"><path d="M163 35V20H240"/><circle cx="163" cy="35" r="3" fill="#d4551f"/></g>
+    <g fill="#64747c" font-family="Courier New" font-size="9"><text x="245" y="17">AIR UNIT</text><text x="180" y="235" text-anchor="middle">COMPRESSOR / SCHEMATIC</text></g>
+  </svg>`
+};
+
+const formatPrice = value => new Intl.NumberFormat("ru-RU").format(value) + " ₽";
+
+const productsGrid = document.getElementById("productsGrid");
+const categoryFilter = document.getElementById("categoryFilter");
+const powerFilter = document.getElementById("powerFilter");
+const applicationFilter = document.getElementById("applicationFilter");
+const searchInput = document.getElementById("searchInput");
+const resultCount = document.getElementById("resultCount");
+
+let comparison = [];
+let currentProduct = null;
+let toastTimer;
+
+try {
+  const saved = JSON.parse(localStorage.getItem("nord-comparison") || "[]");
+  if (Array.isArray(saved)) {
+    comparison = saved.filter(id => products.some(p => p.id === id)).slice(0,3);
+  }
+} catch (error) {
+  comparison = [];
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function saveComparison() {
+  try {
+    localStorage.setItem("nord-comparison", JSON.stringify(comparison));
+  } catch (error) {
+    showToast("Не удалось сохранить выбор в браузере");
+  }
+  updateComparisonUI();
+}
+
+function getPowerGroup(power) {
+  if (power < 15) return "low";
+  if (power <= 75) return "medium";
+  return "high";
+}
+
+function renderProducts() {
+  const category = categoryFilter.value;
+  const power = powerFilter.value;
+  const application = applicationFilter.value;
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory = category === "all" || product.category === category;
+    const matchesPower = power === "all" || getPowerGroup(product.power) === power;
+    const matchesApplication = application === "all" || product.application.includes(application);
+    const matchesSearch = product.name.toLowerCase().includes(query) ||
+      product.description.toLowerCase().includes(query);
+    return matchesCategory && matchesPower && matchesApplication && matchesSearch;
+  });
+
+  resultCount.textContent = "Найдено: " + filtered.length + " " +
+    (filtered.length === 1 ? "модель" : filtered.length >= 2 && filtered.length <= 4 ? "модели" : "моделей");
+
+  productsGrid.innerHTML = "";
+
+  if (!filtered.length) {
+    productsGrid.innerHTML = '<div class="empty-state">По вашему запросу ничего не найдено.<br>Попробуйте изменить параметры фильтрации.</div>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const selected = comparison.includes(product.id);
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-image">
+        <span class="product-code mono">${product.id}</span>
+        <span class="product-tag mono">NORD / 2026</span>
+        ${drawings[product.image]}
+      </div>
+      <div class="product-info">
+        <span class="product-category mono">${categoryNames[product.category]}</span>
+        <h3>${product.name}</h3>
+        <p class="product-desc">${product.description}</p>
+        <div class="product-specs">
+          <div class="spec"><small>Мощность</small><strong>${product.powerLabel}</strong></div>
+          <div class="spec"><small>Производительность</small><strong>${product.flow}</strong></div>
+        </div>
+        <div class="product-bottom">
+          <div class="price">${formatPrice(product.price)}<small>Условная цена</small></div>
+          <div class="card-actions">
+            <button class="icon-btn ${selected ? "active" : ""}" data-compare="${product.id}" aria-label="${selected ? "Убрать из сравнения" : "Добавить в сравнение"}" aria-pressed="${selected}">⇄</button>
+            <button class="details-btn" data-details="${product.id}">Подробнее ↗</button>
+          </div>
+        </div>
+      </div>
+    `;
+    productsGrid.appendChild(card);
+  });
+}
+
+function updateComparisonUI() {
+  const count = comparison.length;
+  const bar = document.getElementById("compareBar");
+  const section = document.getElementById("comparison");
+  document.getElementById("compareBarTitle").textContent = "Выбрано " + count + " " +
+    (count === 1 ? "модель" : count >= 2 && count <= 4 ? "модели" : "моделей");
+  bar.classList.toggle("visible", count > 0);
+  section.classList.toggle("visible", count >= 2);
+  document.getElementById("openCompare").disabled = count < 2;
+  if (count >= 2) renderComparison();
+  renderProducts();
+}
+
+function toggleCompare(id) {
+  if (comparison.includes(id)) {
+    comparison = comparison.filter(item => item !== id);
+    showToast("Модель удалена из сравнения");
+  } else {
+    if (comparison.length >= 3) {
+      showToast("Можно сравнить не более трёх моделей");
+      return;
+    }
+    comparison.push(id);
+    showToast("Модель добавлена в сравнение");
+  }
+  saveComparison();
+}
+
+function renderComparison() {
+  const selected = comparison.map(id => products.find(p => p.id === id)).filter(Boolean);
+  if (selected.length < 2) return;
+
+  const rows = [
+    ["Категория", p => categoryNames[p.category]],
+    ["Мощность", p => p.powerLabel],
+    ["Производительность", p => p.flow],
+    ["Давление", p => p.pressure],
+    ["Напряжение", p => p.voltage],
+    ["Подключение", p => p.connection],
+    ["Вес", p => p.weight],
+    ["Материал", p => p.material],
+    ["Условная цена", p => formatPrice(p.price)]
+  ];
+
+  const table = document.getElementById("compareTable");
+  let html = `<thead><tr><th>Характеристика</th>`;
+  selected.forEach(p => {
+    html += `<th>${p.name}<br><span class="mono muted">${p.id}</span><br><button data-remove="${p.id}">Удалить ×</button></th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  rows.forEach(([label, getter]) => {
+    const values = selected.map(getter);
+    const different = new Set(values).size > 1;
+    html += `<tr><td>${label}</td>`;
+    values.forEach(value => {
+      html += `<td class="${different ? "different" : ""}">${value}</td>`;
+    });
+    html += `</tr>`;
+  });
+
+  html += "</tbody>";
+  table.innerHTML = html;
+}
+
+function openProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  currentProduct = product;
+
+  document.getElementById("modalArt").innerHTML = drawings[product.image];
+  document.getElementById("modalCode").textContent = "MODEL / " + product.id;
+  document.getElementById("modalTitle").textContent = product.name;
+  document.getElementById("modalDescription").textContent = product.description;
+
+  const specs = [
+    ["Категория",categoryNames[product.category]],
+    ["Мощность",product.powerLabel],
+    ["Производительность",product.flow],
+    ["Рабочее давление",product.pressure],
+    ["Напряжение",product.voltage],
+    ["Подключение",product.connection],
+    ["Вес",product.weight],
+    ["Материал",product.material],
+    ["Условная цена",formatPrice(product.price)]
+  ];
+
+  document.getElementById("modalSpecs").innerHTML = specs.map(([name,value]) =>
+    `<div class="modal-spec-row"><span>${name}</span><strong>${value}</strong></div>`
+  ).join("");
+
+  const button = document.getElementById("modalCompare");
+  button.textContent = comparison.includes(id) ? "Убрать из сравнения −" : "В сравнение +";
+
+  document.getElementById("productModal").classList.add("open");
+  document.body.classList.add("modal-open");
+  document.getElementById("modalClose").focus();
+}
+
+function closeProduct() {
+  document.getElementById("productModal").classList.remove("open");
+  document.body.classList.remove("modal-open");
+  currentProduct = null;
+}
+
+function makeQuoteMessage(extra = []) {
+  const selected = [...new Set([...comparison, ...extra])];
+  const selectedProducts = selected.map(id => products.find(p => p.id === id)).filter(Boolean);
+  let message = "Здравствуйте! Хочу запросить коммерческое предложение.\n\n";
+  if (selectedProducts.length) {
+    message += "Выбранное оборудование:\n";
+    selectedProducts.forEach((p,i) => {
+      message += `${i+1}. ${p.name} (${p.id}) — ${p.powerLabel}, ${p.flow}\n`;
+    });
+  } else {
+    message += "Нужна консультация по подбору промышленного оборудования.\n";
+  }
+  message += "\nПрошу уточнить условия поставки и стоимость.";
+  return message;
+}
+
+function openTelegram(message) {
+  const url = "https://t.me/IOpaWho?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+productsGrid.addEventListener("click", event => {
+  const compareButton = event.target.closest("[data-compare]");
+  const detailsButton = event.target.closest("[data-details]");
+  if (compareButton) toggleCompare(compareButton.dataset.compare);
+  if (detailsButton) openProduct(detailsButton.dataset.details);
+});
+
+document.getElementById("modalClose").addEventListener("click", closeProduct);
+document.getElementById("productModal").addEventListener("click", event => {
+  if (event.target.id === "productModal") closeProduct();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeProduct();
+});
+
+document.getElementById("modalCompare").addEventListener("click", () => {
+  if (!currentProduct) return;
+  toggleCompare(currentProduct.id);
+  document.getElementById("modalCompare").textContent =
+    comparison.includes(currentProduct.id) ? "Убрать из сравнения −" : "В сравнение +";
+});
+
+document.getElementById("modalQuote").addEventListener("click", () => {
+  if (!currentProduct) return;
+  openTelegram(makeQuoteMessage([currentProduct.id]));
+});
+
+document.getElementById("compareQuote").addEventListener("click", () => {
+  openTelegram(makeQuoteMessage());
+});
+
+document.getElementById("clearCompare").addEventListener("click", () => {
+  comparison = [];
+  saveComparison();
+  showToast("Список сравнения очищен");
+});
+
+document.getElementById("openCompare").addEventListener("click", () => {
+  if (comparison.length < 2) {
+    showToast("Добавьте минимум две модели");
+    return;
+  }
+  document.getElementById("comparison").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("compareTable").addEventListener("click", event => {
+  const button = event.target.closest("[data-remove]");
+  if (button) toggleCompare(button.dataset.remove);
+});
+
+[categoryFilter,powerFilter,applicationFilter].forEach(element => {
+  element.addEventListener("change", renderProducts);
+});
+searchInput.addEventListener("input", renderProducts);
+
+document.getElementById("clearFilters").addEventListener("click", () => {
+  categoryFilter.value = "all";
+  powerFilter.value = "all";
+  applicationFilter.value = "all";
+  searchInput.value = "";
+  renderProducts();
+});
+
+document.querySelectorAll(".category").forEach(category => {
+  category.addEventListener("click", () => {
+    categoryFilter.value = category.dataset.category;
+    applicationFilter.value = "all";
+    powerFilter.value = "all";
+    searchInput.value = "";
+    renderProducts();
+    document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.querySelectorAll("[data-solution]").forEach(link => {
+  link.addEventListener("click", () => {
+    applicationFilter.value = link.dataset.solution;
+    categoryFilter.value = "all";
+    powerFilter.value = "all";
+    searchInput.value = "";
+    renderProducts();
+  });
+});
+
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("contactName").value.trim();
+  const company = document.getElementById("contactCompany").value.trim();
+  const need = document.getElementById("contactNeed").value;
+  const comment = document.getElementById("contactComment").value.trim();
+
+  if (!name) {
+    showToast("Укажите ваше имя");
+    return;
+  }
+
+  let message = "Здравствуйте! Хочу обсудить оборудование.\n\n";
+  message += "Имя: " + name + "\n";
+  if (company) message += "Компания: " + company + "\n";
+  message += "Запрос: " + need + "\n";
+  if (comment) message += "Комментарий: " + comment + "\n";
+  message += "\n" + makeQuoteMessage().replace("Здравствуйте! Хочу запросить коммерческое предложение.\n\n","");
+
+  openTelegram(message);
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", () => {
+  const opened = navigation.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+  menuToggle.textContent = opened ? "×" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+renderProducts();
+updateComparisonUI();
+</script>
+</body>
+</html>
