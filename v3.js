@@ -445,23 +445,23 @@
   var volumeGroup = form.querySelector('[data-volume]');
 
   var KIND = {
-    vitrina: { base: 30000, days: 10, label: 'витрина' },
-    catalog: { base: 50000, days: 15, label: 'каталог' },
-    redesign: { base: 40000, days: 12, label: 'редизайн' }
+    vitrina: { base: 20000, days: 7, label: 'витрина' },
+    catalog: { base: 35000, days: 10, label: 'каталог' },
+    redesign: { base: 25000, days: 8, label: 'редизайн' }
   };
   var VOLUME = {
     s: { add: 0, days: 0, label: 'до 10 позиций' },
-    m: { add: 8000, days: 5, label: '10–30 позиций' },
-    l: { add: 20000, days: 12, label: 'больше 30 позиций' }
+    m: { add: 5000, days: 3, label: '10–30 позиций' },
+    l: { add: 12000, days: 7, label: 'больше 30 позиций' }
   };
   var CONTENT = {
     own: { add: 0, days: 0, label: 'материалы свои' },
-    help: { add: 7000, days: 3, label: 'нужна помощь с текстами' },
-    full: { add: 12000, days: 7, label: 'тексты и подбор фото' }
+    help: { add: 5000, days: 2, label: 'нужна помощь с текстами' },
+    full: { add: 9000, days: 4, label: 'тексты и подбор фото' }
   };
   var SPEED = {
     normal: { price: 1, days: 1, label: 'обычный срок' },
-    rush: { price: 1.3, days: 0.6, label: 'срочно' }
+    rush: { price: 1.25, days: 0.6, label: 'срочно' }
   };
 
   function money(n) {
