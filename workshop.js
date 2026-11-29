@@ -5,7 +5,10 @@
   document.querySelectorAll('.compare').forEach(function (box) {
     var range = box.querySelector('.cmp-range');
     if (!range) return;
-    function paint() { box.style.setProperty('--split', range.value + '%'); }
+    function paint() {
+      box.style.setProperty('--split', range.value + '%');
+      range.setAttribute('aria-valuetext', 'Показано ' + range.value + '% версии «стало»');
+    }
     range.addEventListener('input', paint);
     range.addEventListener('change', paint);
     paint();
@@ -28,7 +31,8 @@
         var delta = Math.abs(card.getBoundingClientRect().left - left);
         if (delta < distance) { distance = delta; current = index; }
       });
-      count.textContent = (current + 1) + ' / ' + cards.length;
+      var label = (current + 1) + ' / ' + cards.length;
+      if (count.textContent !== label) count.textContent = label;
       previous.disabled = current === 0;
       next.disabled = current === cards.length - 1;
     }

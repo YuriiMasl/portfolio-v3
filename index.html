@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Юрий — сайты и витрины для малого бизнеса</title>
-<meta name="description" content="Юрий, дизайнер и разработчик сайтов из Воронежа. Сайты-витрины, каталоги и редизайн для малого бизнеса. Три демонстрационных проекта: цветочный салон, кофейня и концепт LUMA.">
+<meta name="description" content="Юрий — дизайнер и разработчик сайтов из Воронежа. Витрины, каталоги и редизайн для малого бизнеса. Три демо-проекта, которые можно потрогать.">
 <meta name="author" content="Юрий">
 <meta name="theme-color" content="#0B0A09">
 <link rel="canonical" href="https://yuriimasl.github.io/portfolio-v3/">
@@ -13,15 +13,15 @@
 <meta property="og:title" content="Юрий — сайты и витрины для малого бизнеса">
 <meta property="og:description" content="Выберите один из трёх демонстрационных проектов и напишите Юрию, чтобы обсудить сайт для вашего дела.">
 <meta property="og:url" content="https://yuriimasl.github.io/portfolio-v3/">
-<meta property="og:image" content="https://yuriimasl.github.io/portfolio-v3/assets/hero/workshop.webp">
-<meta property="og:image:width" content="1586">
-<meta property="og:image:height" content="992">
+<meta property="og:image" content="https://yuriimasl.github.io/portfolio-v3/assets/og-cover.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Стеклодувная мастерская: металлическая стойка с экраном демо-сайта">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Юрий — сайты и витрины для малого бизнеса">
 <meta name="twitter:description" content="Три демонстрационных проекта и прямой разговор о сайте для вашего дела.">
-<meta name="twitter:image" content="https://yuriimasl.github.io/portfolio-v3/assets/hero/workshop.webp">
+<meta name="twitter:image" content="https://yuriimasl.github.io/portfolio-v3/assets/og-cover.webp">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -31,11 +31,11 @@
 <link rel="preload" href="assets/fonts/golos-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-cyrillic-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero/workshop.webp" as="image">
-<link rel="preload" href="assets/hero/screen-main.webp" as="image">
+<link rel="preload" href="assets/hero/screen-main.webp" as="image" media="(min-width: 881px)">
 <link rel="stylesheet" href="workshop.css?v=20261120d8">
 <link rel="stylesheet" href="hero.css?v=20261120d8">
 <link rel="stylesheet" href="redesign.css?v=20261120d10">
-<link rel="stylesheet" href="v3.css?v=20261129u">
+<link rel="stylesheet" href="v3.css?v=20261129v">
 
 <noscript><style>.hero-stage{opacity:1}</style></noscript>
 </head>
@@ -105,16 +105,16 @@
 
     <div class="hero-stage">
     <div class="hero-plate" aria-hidden="true">
-      <img class="hero-bg" src="assets/hero/workshop.webp" width="1586" height="992" alt="" fetchpriority="high">
+      <img class="hero-bg" src="assets/hero/workshop.webp" width="1586" height="992" alt="" loading="lazy" decoding="async" fetchpriority="high">
       <div class="hero-veil"></div>
     </div>
 
     <div class="hero-exhibit" data-layer="exhibit" role="group" aria-label="Экран демо-макета на металлической стойке">
-      <img class="exhibit-stand" data-layer="stand" src="assets/hero/stand.webp" width="990" height="992" alt="" aria-hidden="true">
+      <img class="exhibit-stand" data-layer="stand" src="assets/hero/stand.webp" width="990" height="992" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <figure class="exhibit-panel exhibit-panel--main" data-layer="main">
-        <img class="exhibit-glass" src="assets/hero/glass.webp" width="1024" height="700" alt="" aria-hidden="true">
+        <img class="exhibit-glass" src="assets/hero/glass.webp" width="1024" height="700" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="exhibit-surface" data-exhibit>
-          <img class="exhibit-screen is-on" data-screen="lyublyu" src="assets/hero/screen-main.webp" width="1440" height="900" alt="Первый экран демо-макета «Люблю, целую»: букет, заголовок и выбор по бюджету" fetchpriority="high">
+          <img class="exhibit-screen is-on" data-screen="lyublyu" src="assets/hero/screen-main.webp" width="1440" height="900" alt="Первый экран демо-макета «Люблю, целую»: букет, заголовок и выбор по бюджету" loading="lazy" decoding="async" fetchpriority="high">
           <img class="exhibit-screen" data-screen="smena" src="assets/hero/screen-smena.webp" width="1440" height="900" alt="Первый экран демо-сайта кофейни «Смена»" loading="lazy" decoding="async">
           <img class="exhibit-screen" data-screen="luma" src="assets/hero/screen-luma.webp" width="1440" height="900" alt="Панель записи демо-продукта LUMA" loading="lazy" decoding="async">
           <figcaption data-caption>«Люблю, целую» · демо витрины</figcaption>
@@ -123,8 +123,9 @@
     </div>
     </div>
 
-    <div class="hero-cases" aria-label="Демонстрационные проекты">
-      <div class="hero-cases__track" id="hero-cases-track" tabindex="0" aria-label="Листайте проекты вправо и влево">
+    <div class="hero-cases" role="region" aria-label="Демонстрационные проекты">
+      <p id="hero-cases-hint" class="visually-hidden">Трек прокручивается стрелками влево и вправо; кнопки под ним листают по одному проекту.</p>
+      <div class="hero-cases__track" id="hero-cases-track" role="group" aria-roledescription="карусель" tabindex="0" aria-label="Листайте проекты вправо и влево" aria-describedby="hero-cases-hint">
         <a class="hero-case" href="#case-flowers">
           <img src="assets/lyublyu-hero.webp" width="1440" height="900" alt="Первый экран цветочного салона «Люблю, целую»">
           <span>«Люблю, целую» <span>Демо витрины ↗</span></span>
@@ -256,7 +257,7 @@
       <div class="case-body">
         <div class="case-what">
           <h3>Что именно сделано</h3>
-          <ul class="ticks">
+          <ul class="ticks" role="list">
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Собрал выбор: повод, размер, бюджет. Вместо простыни текста.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Поставил цены S, M, XL и кнопку заказа в мессенджер. Текст заказа подставляется сам.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Проверил на телефоне и с клавиатуры. Без JavaScript страница тоже читается.</li>
@@ -306,7 +307,7 @@
       <div class="case-body">
         <div class="case-what">
           <h3>Что именно сделано</h3>
-          <ul class="ticks">
+          <ul class="ticks" role="list">
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Меню с фильтрами «кофе / не кофе / еда», счётчик позиций и ровные цены.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Часы «открыто до…», номер смены и меню, которое работает с клавиатуры.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Бумага, кобальт и розовый. Фото в дуотоне, шрифты лежат в проекте.</li>
@@ -351,7 +352,7 @@
       <div class="case-body">
         <div class="case-what">
           <h3>Что можно попробовать</h3>
-          <ul class="ticks">
+          <ul class="ticks" role="list">
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Пошаговую запись: услуга, специалист, дата, время и контакты.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Расписание, статусы, поиск по записям и карточки клиентов.</li>
             <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Изменение услуг и команды с сохранением в браузере.</li>
@@ -380,7 +381,7 @@
         <h2 id="process-title">Как я работаю</h2>
         <p class="lead">От первого разговора до передачи сайта — шесть понятных шагов. На каждом этапе вы знаете, что происходит и что нужно от вас.</p>
       </div>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li class="step">
           <span class="step-num" aria-hidden="true">01</span>
           <div class="step-copy">
@@ -499,7 +500,7 @@
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <figure class="portrait glass-frame">
-        <img src="assets/portrait.webp" width="1000" height="1000" alt="Юрий, разработчик сайтов из Воронежа" loading="lazy" decoding="async">
+        <img src="assets/portrait.webp" width="1000" height="1000" srcset="assets/portrait-640.webp 640w, assets/portrait.webp 1000w" sizes="(max-width: 900px) 88vw, 420px" alt="Юрий, разработчик сайтов из Воронежа" loading="lazy" decoding="async">
         <figcaption>Юрий · Воронеж</figcaption>
       </figure>
       <div class="about-copy">

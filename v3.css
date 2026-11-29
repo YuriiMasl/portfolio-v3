@@ -483,6 +483,30 @@ body.is-resizing iframe { pointer-events: none; }
   .contact-reply__dot { animation: none; }
 }
 
+/* --- 7. Мелочи доступности ---------------------------------------- */
+
+/* Скрытый текст для скринридеров */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* На светлом разрыве «Услуги» светлая обводка не видна — там тёмная. */
+.services :focus-visible {
+  outline-color: #161210;
+}
+
+/* list-style:none снимает роль списка в Safari/VoiceOver — возвращаем явно */
+.steps,
+.ticks { list-style: none; }
+
 /* --- 5. FAQ в две колонки ---------------------------------------- */
 .faq-grid {
   display: grid;

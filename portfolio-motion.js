@@ -9,14 +9,21 @@
 
   /* ---------- Menu: native <details>, closed on Escape/outside click ---------- */
 
-  function closeMenus() {
+  function closeMenus(restoreFocus) {
     document.querySelectorAll('.mobile-menu[open]').forEach(function (menu) {
       menu.open = false;
+      // возвращаем фокус на кнопку меню, иначе он улетает в body
+      if (restoreFocus) {
+        var toggle = menu.querySelector('summary');
+        if (toggle) toggle.focus();
+      }
     });
   }
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' || event.key === 'Esc') closeMenus();
+    if (event.key !== 'Escape' && event.key !== 'Esc') return;
+    // закрываем меню кликом/клавишей, фокус возвращаем только при Escape
+    closeMenus(true);
   });
   document.addEventListener('click', function (event) {
     if (!event.target.closest('.mobile-menu')) closeMenus();
