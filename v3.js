@@ -17,6 +17,10 @@
       video.src = video.getAttribute('data-preview');
     }
     var media = video.closest('.case-shelf__media');
+    // превью всегда начинается с первого экрана, а не с середины прошлого проигрывания
+    if (video.currentTime > 0.2) {
+      try { video.currentTime = 0; } catch (e) {}
+    }
     var play = video.play();
     if (play && typeof play.then === 'function') {
       play.then(function () {
@@ -234,11 +238,20 @@
   function bindFrame() {
     state.doc = null;
     state.win = null;
+    var doc;
     try {
-      var doc = iframe.contentDocument;
-      if (!doc || !doc.documentElement) throw new Error('no doc');
+      doc = iframe.contentDocument;
+    } catch (e) {
+      doc = null;
+    }
+    // iframe присылает load и для about:blank — ждём настоящий документ демо
+    if (!doc || !doc.documentElement) return;
+    if (doc.location && doc.location.href === 'about:blank') return;
+    try {
       state.doc = doc;
       state.win = iframe.contentWindow;
+      // демо может включать плавную прокрутку — туру нужна мгновенная
+      doc.documentElement.style.scrollBehavior = 'auto';
       state.y = state.win.scrollY || 0;
       var halt = function () { if (state.tour) stopTour(); };
       doc.addEventListener('wheel', halt, { passive: true });
@@ -339,7 +352,7 @@
     layout();
 
     iframe.src = state.demo;
-    iframe.addEventListener('load', bindFrame, { once: true });
+    iframe.addEventListener('load', bindFrame);
 
     window.requestAnimationFrame(function () {
       layout();
