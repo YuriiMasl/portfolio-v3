@@ -1,0 +1,354 @@
+/* ------------------------------------------------------------------
+   Версия 3: живые превью в витрине и смотровая с настоящими демо.
+   Без зависимостей. Если сценария нет — всё работает как ссылки.
+   ------------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var root = document.documentElement;
+
+  /* ---------------- 1. Видео-превью в витрине -------------------- */
+
+  var previews = Array.prototype.slice.call(document.querySelectorAll('video[data-preview]'));
+
+  function startPreview(video) {
+    if (!video.src) {
+      video.src = video.getAttribute('data-preview');
+    }
+    var media = video.closest('.case-shelf__media');
+    var play = video.play();
+    if (play && typeof play.then === 'function') {
+      play.then(function () {
+        if (media) media.classList.add('is-live');
+      }).catch(function () {});
+    } else if (media) {
+      media.classList.add('is-live');
+    }
+  }
+
+  function stopPreview(video) {
+    try { video.pause(); } catch (e) {}
+  }
+
+  if (previews.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    var loadObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var video = entry.target;
+          if (!video.src) video.src = video.getAttribute('data-preview');
+          loadObserver.unobserve(video);
+        }
+      });
+    }, { rootMargin: '600px 0px' });
+
+    var playObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting && entry.intersectionRatio > 0.3 && !document.hidden && !showroomOpen) {
+          startPreview(video);
+        } else {
+          stopPreview(video);
+        }
+      });
+    }, { threshold: [0, 0.3, 0.75] });
+
+    previews.forEach(function (video) {
+      video.muted = true;
+      loadObserver.observe(video);
+      playObserver.observe(video);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      previews.forEach(function (video) {
+        if (document.hidden) stopPreview(video);
+      });
+    });
+  }
+
+  /* ---------------- 3. Экран на стойке --------------------------- */
+
+  var exhibit = document.querySelector('[data-exhibit]');
+  if (exhibit) {
+    var screens = Array.prototype.slice.call(exhibit.querySelectorAll('.exhibit-screen'));
+    var captionEl = exhibit.querySelector('[data-caption]');
+    var captions = {
+      lyublyu: '«Люблю, целую» · демо витрины',
+      smena: '«Смена» · демо кофейни',
+      luma: 'LUMA · панель записи'
+    };
+    var keyByLink = { 'case-flowers': 'lyublyu', 'smena': 'smena', 'luma': 'luma' };
+
+    var showScreen = function (key) {
+      if (!key || !captions[key]) return;
+      screens.forEach(function (img) {
+        img.classList.toggle('is-on', img.getAttribute('data-screen') === key);
+      });
+      if (captionEl) captionEl.textContent = captions[key];
+    };
+
+    var triggers = document.querySelectorAll('.case-shelf__item[data-case-link], .hero-case, .case-next');
+    Array.prototype.forEach.call(triggers, function (node) {
+      var key = keyByLink[node.getAttribute('data-case-link')] || keyByLink[(node.getAttribute('href') || '').replace('#', '')];
+      if (!key) return;
+      var activate = function () { showScreen(key); };
+      node.addEventListener('mouseenter', activate);
+      node.addEventListener('focusin', activate);
+    });
+  }
+
+  /* ---------------- 2. Смотровая --------------------------------- */
+
+  var overlay = document.getElementById('showroom');
+  if (!overlay) return;
+
+  var panel = overlay.querySelector('.showroom__panel');
+  var stage = overlay.querySelector('.showroom__stage');
+  var frame = overlay.querySelector('.showroom__frame');
+  var iframe = overlay.querySelector('iframe');
+  var titleEl = overlay.querySelector('.showroom__title');
+  var externalLink = overlay.querySelector('.showroom__external');
+  var tourButton = overlay.querySelector('.showroom__tour');
+  var hintEl = overlay.querySelector('.showroom__hint');
+  var deviceButtons = Array.prototype.slice.call(overlay.querySelectorAll('[data-device]'));
+  var closers = Array.prototype.slice.call(overlay.querySelectorAll('[data-close]'));
+  var showroomOpen = false;
+  var lastFocus = null;
+
+  var devices = {
+    desktop: { width: 1440, height: 900, label: 'компьютер' },
+    mobile: { width: 390, height: 844, label: 'телефон' }
+  };
+
+  var state = {
+    device: 'desktop',
+    demo: '',
+    external: '',
+    tour: true,
+    raf: 0,
+    y: 0,
+    dir: 1,
+    heldAt: 0,
+    lastTs: 0,
+    max: 0,
+    doc: null,
+    win: null
+  };
+
+  function layout() {
+    var device = devices[state.device];
+    var box = stage.getBoundingClientRect();
+    var padding = 24;
+    var scale = Math.min(
+      (box.width - padding) / device.width,
+      (box.height - padding) / device.height,
+      1
+    );
+    if (!isFinite(scale) || scale <= 0) scale = 0.5;
+    frame.style.setProperty('--fw', device.width + 'px');
+    frame.style.setProperty('--fh', device.height + 'px');
+    frame.style.setProperty('--scale', scale.toFixed(4));
+    frame.setAttribute('data-device', state.device);
+    hintEl.textContent = state.device === 'mobile'
+      ? 'Так демо выглядит на телефоне. Тур прокручивает страницу сам — колесо мыши останавливает.'
+      : 'Демо прокручивается само. Колесо мыши или клик останавливают тур.';
+  }
+
+  function tourTick(now) {
+    if (!showroomOpen || !state.tour || !state.doc) return;
+    var win = state.win;
+    var doc = state.doc;
+    var viewport = win.innerHeight || 900;
+    var maxY = Math.max(0, (doc.documentElement.scrollHeight || 0) - viewport);
+    if (maxY !== state.max) state.max = maxY;
+
+    if (!state.lastTs) state.lastTs = now;
+    var dt = Math.min(120, now - state.lastTs);
+    state.lastTs = now;
+
+    if (state.heldAt) {
+      if (now - state.heldAt < 1100) {
+        state.raf = requestAnimationFrame(tourTick);
+        return;
+      }
+      state.heldAt = 0;
+    }
+
+    var speed = 0.05; // пикселей за миллисекунду ≈ 50 px/с в масштабе страницы
+    state.y += speed * dt * state.dir;
+
+    if (state.y >= state.max) {
+      state.y = state.max;
+      state.dir = -1;
+      state.heldAt = now;
+    } else if (state.y <= 0) {
+      state.y = 0;
+      state.dir = 1;
+      state.heldAt = now;
+    }
+    win.scrollTo(0, Math.round(state.y));
+    state.raf = requestAnimationFrame(tourTick);
+  }
+
+  function stopTour() {
+    state.tour = false;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    if (tourButton) {
+      tourButton.textContent = 'Продолжить тур';
+      tourButton.setAttribute('aria-pressed', 'true');
+    }
+  }
+
+  function resumeTour() {
+    if (!state.doc) return;
+    state.tour = true;
+    state.lastTs = 0;
+    if (tourButton) {
+      tourButton.textContent = 'Пауза';
+      tourButton.setAttribute('aria-pressed', 'false');
+    }
+    state.y = state.win ? state.win.scrollY : 0;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = requestAnimationFrame(tourTick);
+  }
+
+  function bindFrame() {
+    state.doc = null;
+    state.win = null;
+    try {
+      var doc = iframe.contentDocument;
+      if (!doc || !doc.documentElement) throw new Error('no doc');
+      state.doc = doc;
+      state.win = iframe.contentWindow;
+      state.y = state.win.scrollY || 0;
+      var halt = function () { if (state.tour) stopTour(); };
+      doc.addEventListener('wheel', halt, { passive: true });
+      doc.addEventListener('touchstart', halt, { passive: true });
+      doc.addEventListener('pointerdown', halt);
+      doc.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeShowroom();
+          return;
+        }
+        halt();
+      });
+      if (tourButton) tourButton.hidden = false;
+      resumeTour();
+    } catch (e) {
+      // чужой домен — тур невозможен, но сайт виден
+      if (tourButton) tourButton.hidden = true;
+      hintEl.textContent = 'Это демо живёт на другом домене: прокрутите его внутри рамки.';
+    }
+  }
+
+  function setDevice(device) {
+    if (!devices[device]) return;
+    state.device = device;
+    deviceButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-device') === device));
+    });
+    layout();
+  }
+
+  function openShowroom(trigger) {
+    showroomOpen = true;
+    lastFocus = trigger || document.activeElement;
+    state.demo = trigger.getAttribute('data-demo') || '';
+    state.external = trigger.getAttribute('data-open-url') || state.demo;
+    var title = trigger.getAttribute('data-title') || 'Демо';
+    var device = trigger.getAttribute('data-device-start') || 'desktop';
+
+    previews.forEach(stopPreview);
+
+    titleEl.textContent = title;
+    iframe.setAttribute('title', 'Живое демо: ' + title);
+    externalLink.href = state.external;
+    overlay.hidden = false;
+    root.classList.add('showroom-open');
+    setDevice(device);
+    layout();
+
+    iframe.src = state.demo;
+    iframe.addEventListener('load', bindFrame, { once: true });
+
+    window.requestAnimationFrame(function () {
+      layout();
+      var close = overlay.querySelector('.showroom__close');
+      if (close) close.focus();
+    });
+
+    window.addEventListener('resize', layout);
+    window.addEventListener('keydown', onKeydown);
+  }
+
+  function closeShowroom() {
+    if (!showroomOpen) return;
+    showroomOpen = false;
+    state.tour = false;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    state.doc = null;
+    state.win = null;
+    overlay.hidden = true;
+    root.classList.remove('showroom-open');
+    iframe.src = 'about:blank';
+    window.removeEventListener('resize', layout);
+    window.removeEventListener('keydown', onKeydown);
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    previews.forEach(function (video) {
+      if (video.getAttribute('data-preview')) startPreview(video);
+    });
+  }
+
+  function onKeydown(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeShowroom();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    var focusable = panel.querySelectorAll('a[href], button:not([hidden]), iframe, [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  closers.forEach(function (node) {
+    node.addEventListener('click', function (event) {
+      event.preventDefault();
+      closeShowroom();
+    });
+  });
+
+  deviceButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setDevice(button.getAttribute('data-device'));
+    });
+  });
+
+  if (tourButton) {
+    tourButton.addEventListener('click', function () {
+      if (state.tour) stopTour(); else resumeTour();
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest('[data-showroom]');
+    if (!trigger) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    openShowroom(trigger);
+  });
+
+  /* Кнопки внутри кейсов ведут к той же смотровой */
+  window.portfolioShowroom = { open: openShowroom, close: closeShowroom };
+})();

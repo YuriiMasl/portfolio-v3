@@ -12,7 +12,7 @@ const DEFAULT = {
   stand:{ scale:1, dx:0, dy:0, brightness:0.78 },
   main:{ left:13, top:7, width:76, rotX:0, rotY:-8, rotZ:-3, z:2, warp:null },
   copy:{ left:4.8, top:42, width:38 },
-  text:{ intro:'', title:['',''], cta:'Написать в Telegram', facts:'' },
+  text:{ intro:'', title:['',''], cta:'Смотреть проекты', facts:'' },
   extra:[]
 };
 
@@ -109,7 +109,10 @@ function applyText() {
   if (title && Array.isArray(t.title)) title.innerHTML = t.title
     .map((l)=>`<span class="line"><span class="line-in">${l}</span></span>`).join('');
   const cta = doc.querySelector('[data-text="cta"]');
-  if (cta && t.cta) cta.innerHTML = `${t.cta} <span aria-hidden="true">→</span>`;
+  if (cta && t.cta) {
+    const up = /telegram/i.test(t.cta) ? ' arrow-solid--up' : '';
+    cta.innerHTML = `${t.cta} <svg class="arrow-solid${up}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>`;
+  }
   const facts = doc.querySelector('[data-text="facts"]');
   if (facts && typeof t.facts === 'string') facts.innerHTML = t.facts.replace(/\n/g,'<br>');
 }
@@ -324,7 +327,7 @@ function readTextFromDom() {
   const lines = [...doc.querySelectorAll('[data-text="title"] .line-in')];
   if (intro) t.intro = intro.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
   if (facts) t.facts = facts.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
-  if (cta) t.cta = cta.textContent.replace('→','').trim();
+  if (cta) t.cta = cta.textContent.trim();
   if (lines.length) t.title = lines.map((l)=>l.textContent.trim());
   state.text = t;
 }

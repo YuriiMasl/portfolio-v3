@@ -63,29 +63,58 @@ class PortfolioChecks(unittest.TestCase):
     def test_hero_offers_direct_contact_and_case_browse(self):
         hero = HTML.split('<section class="hero"', 1)[1].split('</section>', 1)[0]
         links = re.findall(r'<a\b[^>]+href="([^"]+)"', hero)
-        self.assertEqual(links, ['https://t.me/IOpaWho', '#work'])
+        self.assertEqual(links, ['#work', 'https://t.me/IOpaWho', '#case-flowers', '#smena', '#luma'])
         self.assertIn('Обсудить проект в Telegram', hero)
         self.assertIn('Смотреть проекты', hero)
         self.assertEqual(hero.count('class="line-in"'), 2)
         self.assertIn('Напрямую со мной', hero)
         self.assertNotIn('Стадия каждого обозначена честно', hero)
         layout = json.loads((ROOT / 'assets' / 'hero-layout.json').read_text(encoding='utf-8'))
-        self.assertEqual(layout['text']['cta'], 'Обсудить проект в Telegram')
+        self.assertEqual(layout['text']['cta'], 'Смотреть проекты')
         self.assertIn('От идеи и структуры', layout['text']['facts'])
         self.assertIn('Напрямую со мной', layout['text']['facts'])
         self.assertEqual(layout['copy']['left'], 4.8)
         self.assertEqual(layout['copy']['width'], 42)
         self.assertEqual(layout['extra'][0]['src'], 'assets/hero/extra-1-sm.webp')
 
+    def test_hero_copy_matches_layout_and_demo_claims(self):
+        layout = json.loads((ROOT / 'assets/hero-layout.json').read_text(encoding='utf-8'))
+        self.assertIn(layout['text']['intro'], HTML)
+        for line in layout['text']['title']:
+            self.assertIn(line, HTML)
+        self.assertIn('class="hero-purpose"', HTML)
+        self.assertNotIn('букет за две минуты', HTML)
+        self.assertNotIn('Цифр и отзывов у макета нет', HTML)
+        self.assertIn('Коммерческих заказов пока не было', HTML)
+        layout_js = (ROOT / 'hero-layout.js').read_text(encoding='utf-8')
+        self.assertLess(layout_js.index('if (layout) applyText(layout.text)'), layout_js.index('if (!layout || !mqDesktop.matches)'))
+
     def test_case_catalog_selects_each_project(self):
         catalog = HTML.split('<section class="case-index"', 1)[1].split('</section>', 1)[0]
-        destinations = re.findall(r'<a class="case-shelf__item" href="([^"]+)"', catalog)
+        destinations = re.findall(r'<a class="case-shelf__media" href="([^"]+)"', catalog)
         self.assertEqual(destinations, ['#case-flowers', '#smena', '#luma'])
         self.assertIn('assets/lyublyu-hero.webp', catalog)
         self.assertIn('assets/smena-hero.webp', catalog)
         self.assertIn('cases/luma/screenshots/dashboard.jpg', catalog)
         self.assertIn('Демо-сайт', catalog)
         self.assertIn('Концепт продукта', catalog)
+        # у каждой карточки есть второй вход — живое демо, и оно не спрятано
+        self.assertEqual(catalog.count('data-showroom'), 3)
+        self.assertEqual(catalog.count('class="case-shelf__play"'), 3)
+
+    def test_live_previews_exist_and_are_lazy(self):
+        sources = re.findall(r'data-preview="([^"]+)"', HTML)
+        self.assertEqual(len(sources), 3)
+        for src in sources:
+            self.assertTrue((ROOT / src).is_file(), src)
+            self.assertLess((ROOT / src).stat().st_size, 700_000, src + ' слишком тяжёлый для превью')
+        self.assertIn('preload="none"', HTML)
+        # смотровая объявлена один раз и связана с тремя демо
+        self.assertEqual(HTML.count('id="showroom"'), 1)
+        demos = re.findall(r'data-demo="(cases/[^"]+)"', HTML)
+        self.assertEqual(sorted(set(demos)), ['cases/luma/', 'cases/lyublyu/', 'cases/smena/'])
+        for demo in set(demos):
+            self.assertTrue((ROOT / demo / 'index.html').is_file(), demo)
 
     def test_hero_frame_fits_and_keeps_the_floor(self):
         """Кадр помещается в окно целиком, а фон живёт внутри кадра — иначе стойка уезжает с пола."""
@@ -113,7 +142,7 @@ class PortfolioChecks(unittest.TestCase):
         # The main screen is the supplied screenshot, not a fake UI.
         for new, original in [('screen-main', 'lyublyu-hero')]:
             with Image.open(ROOT / 'assets' / 'hero' / (new + '.webp')) as image:
-                with Image.open(ROOT.parent / 'ассеты' / (original + '.webp')) as source:
+                with Image.open(ROOT / 'assets' / (original + '.webp')) as source:
                     self.assertEqual(image.size, source.size)
 
     def test_anchor_destinations_and_contacts_preserved(self):
@@ -132,8 +161,8 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('id="process"', HTML)
         self.assertIn('id="faq"', HTML)
         self.assertIn('rel="canonical" href="https://yuriimasl.github.io/portfolio-v2/"', HTML)
-        self.assertIn('redesign.css?v=20261120d3', HTML)
-        self.assertIn('portfolio-motion.js?v=20261120d3', HTML)
+        self.assertIn('redesign.css?v=20261120d10', HTML)
+        self.assertIn('portfolio-motion.js?v=20261120d8', HTML)
         self.assertNotIn('.reveal', HTML)
         self.assertNotIn('.reveal', REDESIGN)
         self.assertNotIn('.reveal', MOTION)
@@ -143,7 +172,9 @@ class PortfolioChecks(unittest.TestCase):
         self.assertNotIn('Отвечу в тот же день', HTML)
         self.assertIn("if (menu) menu.open = false", JS)
         self.assertIn('tel:+79292322074', HTML)
-        self.assertIn('https://yuriimasl.github.io/lyublyu-demo/', HTML)
+        # демо витрины теперь живёт внутри проекта, а не на отдельном домене
+        self.assertIn('href="cases/lyublyu/"', HTML)
+        self.assertTrue((ROOT / 'cases' / 'lyublyu' / 'index.html').is_file())
 
     def test_motion_fallback_and_native_scrolling(self):
         self.assertIn('prefers-reduced-motion: reduce', MOTION)

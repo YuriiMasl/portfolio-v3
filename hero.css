@@ -1,6 +1,6 @@
 /* Positional artwork from ../ассеты/референс.png.
    Each exhibit is fixed to the same coordinate system as its iron frame. */
-.head { position: absolute; inset: 0 0 auto; padding-top: 24px; }
+.head { position: fixed; inset: 0 0 auto; padding-top: 24px; }
 .head-wrap { max-width: 1586px; padding-inline: 4.8%; }
 .head-bar { padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }
 .head-bar::before { display: none; }
@@ -142,16 +142,24 @@ html.hero-ready .hero-stage { opacity: 1; }
   transition: transform .22s cubic-bezier(.2, .7, .3, 1), box-shadow .28s, border-color .28s, background-color .28s;
 }
 
-/* Сплошная стрелка, как на референсе. */
+/* Сплошная стрелка, как на референсе: базовая — вправо, --up — на 45° вверх. */
 .arrow-solid {
-  width: 1.2em;
-  height: 1.2em;
-  margin-left: 3px;
+  --arrow-angle: 45deg;
+  --arrow-shift: 0px;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 2px;
   flex: none;
   display: block;
+  color: inherit;
+  overflow: visible;
+  transform: translateX(var(--arrow-shift)) rotate(var(--arrow-angle));
+  transform-origin: 50% 50%;
+  transition: transform .28s cubic-bezier(.2, .7, .3, 1);
 }
-.arrow-solid--up { transform: rotate(-45deg); }
-.tab--accent .arrow-solid { width: 1em; height: 1em; }
+.arrow-solid--up { --arrow-angle: 0deg; }
+.tab--accent .arrow-solid { width: 1.15em; height: 1.15em; }
+.tab--accent:hover .arrow-solid { --arrow-shift: 2px; }
 
 /* Блик, который проезжает по стеклу. */
 .hero .glass-cta::after {
@@ -175,7 +183,6 @@ html.hero-ready .hero-stage { opacity: 1; }
   width: 24px;
   height: 24px;
   color: inherit;
-  transition: transform .28s cubic-bezier(.2, .7, .3, 1);
 }
 .hero .glass-cta:hover {
   --lift: -2px;
@@ -186,7 +193,7 @@ html.hero-ready .hero-stage { opacity: 1; }
     0 20px 40px -20px rgba(0, 0, 0, .95);
 }
 .hero .glass-cta:hover::after { transform: translateX(118%); }
-.hero .glass-cta:hover .arrow-solid { transform: translateX(3px); }
+.hero .glass-cta:hover .arrow-solid { --arrow-shift: 3px; }
 .hero .glass-cta:active {
   transform: perspective(700px) translateY(1px) rotateX(calc(var(--rx, 0deg) + 12deg)) rotateY(var(--ry, 0deg));
   box-shadow:
@@ -365,7 +372,7 @@ html.hero-ready .hero-stage { opacity: 1; }
   .hero-intro { font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
   .hero h1 { font-size: clamp(38px, 10.7vw, 56px); line-height: 1.08; }
   .hero .glass-cta { font-size: 13.5px; min-height: 50px; padding: 0 20px 0 24px; gap: 10px; }
-  .hero .glass-cta .arrow-solid { width: 15px; height: 15px; }
+  .hero .glass-cta .arrow-solid { width: 16px; height: 16px; }
   .hero-facts { font-size: 12px; margin-top: 20px; }
   .hero-exhibit { width: 108%; margin-top: 4px; margin-left: -8%; }
   .exhibit-surface figcaption { padding: 6px 8px; font-size: 12px; }

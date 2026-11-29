@@ -103,7 +103,8 @@
     }
     const cta = document.querySelector('[data-text="cta"]');
     if (cta && text.cta) {
-      const arrow = '<svg class="arrow-solid " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.9h9.4V4.9L21.9 12l-9.5 7.1v-5H3a1 1 0 0 1 0-2.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+      const up = /telegram/i.test(text.cta) ? ' arrow-solid--up' : '';
+      const arrow = `<svg class="arrow-solid${up}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>`;
       cta.innerHTML = `${text.cta} ${arrow}`;
     }
     const facts = document.querySelector('[data-text="facts"]');
@@ -112,11 +113,11 @@
 
   const apply = () => {
     document.documentElement.classList.add('hero-ready');
+    if (layout) applyText(layout.text);
     if (!layout || !mqDesktop.matches) {
       clearAll();
       return;
     }
-    applyText(layout.text);
 
     const ex = layout.exhibit || {};
     const exhibit = pick('exhibit');

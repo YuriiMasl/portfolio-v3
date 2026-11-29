@@ -32,7 +32,7 @@ web
 
 ## Evidence on Hand
 
-Два демо-сайта: цветочный салон «Люблю, целую» (https://yuriimasl.github.io/lyublyu-demo/) и кофейня «Смена» (cases/smena/). Третий кейс — цифровой продукт-концепт LUMA (cases/luma/), не реальное внедрение. Скриншоты: assets/lyublyu-hero.webp, lyublyu-shelf.webp, lyublyu-mobile.webp, lyublyu-before.webp; assets/smena-hero.webp, assets/smena-mobile.webp; cases/luma/screenshots/. Бренды, цены, события, контакты, имена и записи в демо вымышлены; фотографии «Смены» сгенерированы и помечены в исходниках. Портретное фото владельца: w2K7lKvhrwA.jpg. Отзывов, клиентских логотипов, бизнес-результатов и реальных метрик нет — их нельзя выдумывать.
+Два демо-сайта: цветочный салон «Люблю, целую» (cases/lyublyu/, раньше жил отдельным репозиторием lyublyu-demo) и кофейня «Смена» (cases/smena/). Оба открываются внутри портфолио: живьём в смотровой и записью в витрине. Третий кейс — цифровой продукт-концепт LUMA (cases/luma/), не реальное внедрение. Скриншоты: assets/lyublyu-hero.webp, lyublyu-shelf.webp, lyublyu-mobile.webp, lyublyu-before.webp; assets/smena-hero.webp, assets/smena-mobile.webp; cases/luma/screenshots/. Бренды, цены, события, контакты, имена и записи в демо вымышлены; фотографии «Смены» сгенерированы и помечены в исходниках. Портретное фото владельца: w2K7lKvhrwA.jpg. Отзывов, клиентских логотипов, бизнес-результатов и реальных метрик нет — их нельзя выдумывать.
 
 ## Product Principles
 

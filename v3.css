@@ -1,0 +1,460 @@
+/* ------------------------------------------------------------------
+   Версия 3: живые превью, смотровая (живое демо), паспорт кейса.
+   Подключается после redesign.css и ничего в нём не переопределяет,
+   только добавляет новые блоки и точечные доработки.
+   ------------------------------------------------------------------ */
+
+/* --- 1. Живое превью в витрине ------------------------------------ */
+
+.case-shelf__media {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(242, 236, 227, .22);
+  border-radius: 6px;
+  background: #20282a;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .12);
+  text-decoration: none;
+  color: inherit;
+}
+
+.case-shelf__stagebox {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+.case-shelf__media img,
+.case-shelf__media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1), opacity .5s ease;
+}
+
+.case-shelf__media video {
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+}
+
+.case-shelf__media.is-live video { opacity: 1; }
+
+.case-shelf__item[data-case-link="smena"] .case-shelf__media img,
+.case-shelf__item[data-case-link="luma"] .case-shelf__media img,
+.case-shelf__item[data-case-link="smena"] .case-shelf__media video,
+.case-shelf__item[data-case-link="luma"] .case-shelf__media video { object-position: left center; }
+
+.case-shelf__item:hover .case-shelf__media img { transform: scale(1.025); }
+.case-shelf__media:focus-visible { outline-offset: 4px; }
+
+/* Кнопка «смотреть вживую» лежит поверх кадра, но вне ссылки на разбор */
+.case-shelf__play {
+  position: absolute;
+  left: clamp(14px, 1.4vw, 22px);
+  bottom: clamp(14px, 1.4vw, 22px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px 9px 12px;
+  border: 1px solid rgba(242, 236, 227, .42);
+  border-radius: 999px;
+  background: rgba(11, 9, 7, .74);
+  color: #f4efe7;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 1), inset 0 1px rgba(255, 255, 255, .16);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease, color .25s ease;
+}
+
+.case-shelf__play:hover,
+.case-shelf__play:focus-visible {
+  background: #f2ece3;
+  border-color: #f2ece3;
+  color: #17120e;
+  transform: translateY(-1px);
+}
+
+.case-shelf__play-icon {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform .25s ease;
+}
+
+.case-shelf__play-icon::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 1px;
+  border-left: 6px solid #17120e;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.case-shelf__play:hover .case-shelf__play-icon::before,
+.case-shelf__play:focus-visible .case-shelf__play-icon::before { border-left-color: #f2ece3; }
+
+.case-shelf__item:first-child .case-shelf__play {
+  font-size: 11.5px;
+  padding: 11px 18px 11px 13px;
+}
+
+/* --- 1b. Экран на стойке показывает выбранный образец -------------- */
+
+.exhibit-surface > img.exhibit-screen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.exhibit-surface > img.exhibit-screen.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit-surface > img.exhibit-screen { transition: none; }
+}
+
+/* --- 2. Паспорт кейса --------------------------------------------- */
+.case-plate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(22px, 3vw, 34px) 0 clamp(26px, 3.4vw, 40px);
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(242, 236, 227, .06);
+}
+
+.case-plate > div {
+  padding: 16px clamp(12px, 1.4vw, 20px) 18px;
+  background: var(--ink);
+}
+
+.case-plate dt {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.case-plate dd {
+  margin: 0;
+  color: var(--bone-dim);
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* --- 3. Смотровая (живое демо) ------------------------------------ */
+
+.showroom {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 2vw, 28px);
+}
+
+.showroom[hidden] { display: none; }
+
+.showroom__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 5, 4, .82);
+  backdrop-filter: blur(10px) saturate(90%);
+  -webkit-backdrop-filter: blur(10px) saturate(90%);
+  animation: showroom-fade .28s ease both;
+}
+
+.showroom__panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 1560px);
+  height: min(100%, 1000px);
+  border: 1px solid rgba(242, 236, 227, .18);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(242, 236, 227, .06), transparent 60%),
+    #0b0a09;
+  box-shadow: 0 60px 140px -60px rgba(0, 0, 0, 1), inset 0 1px rgba(255, 255, 255, .08);
+  animation: showroom-rise .34s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes showroom-fade { from { opacity: 0; } }
+@keyframes showroom-rise {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+}
+
+.showroom__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 14px clamp(14px, 1.6vw, 22px);
+  border-bottom: 1px solid rgba(242, 236, 227, .12);
+  background: rgba(20, 16, 13, .72);
+}
+
+.showroom__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #d2b99c;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.showroom__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d2b99c;
+  box-shadow: 0 0 0 0 rgba(210, 185, 156, .5);
+  animation: showroom-pulse 2.6s ease-out infinite;
+}
+
+@keyframes showroom-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(210, 185, 156, .45); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(210, 185, 156, 0); }
+}
+
+.showroom__title {
+  margin: 0;
+  color: var(--bone);
+  font: 500 clamp(19px, 1.9vw, 26px)/1.05 "Oswald", sans-serif;
+  letter-spacing: -.02em;
+}
+
+.showroom__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.showroom__switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(242, 236, 227, .18);
+  border-radius: 999px;
+  background: rgba(11, 9, 7, .6);
+}
+
+.showroom__switch button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone-dim);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.showroom__switch button[aria-pressed="true"] {
+  background: rgba(242, 236, 227, .9);
+  color: #17120e;
+}
+
+.showroom__tour,
+.showroom__external {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgba(242, 236, 227, .24);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone-dim);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.showroom__tour:hover,
+.showroom__external:hover,
+.showroom__tour:focus-visible,
+.showroom__external:focus-visible {
+  color: var(--bone);
+  border-color: rgba(242, 236, 227, .6);
+}
+
+.showroom__close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(242, 236, 227, .24);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bone);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.showroom__close:hover,
+.showroom__close:focus-visible {
+  background: var(--bone);
+  color: #17120e;
+  transform: rotate(90deg);
+}
+
+.showroom__close svg { width: 15px; height: 15px; }
+
+.showroom__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(10px, 1.6vw, 26px);
+  background-image:
+    radial-gradient(70% 60% at 50% 30%, rgba(210, 185, 156, .08), transparent 70%),
+    linear-gradient(rgba(242, 236, 227, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 236, 227, .028) 1px, transparent 1px);
+  background-size: auto, 46px 46px, 46px 46px;
+}
+
+.showroom__frame {
+  position: relative;
+  width: var(--fw, 1440px);
+  height: var(--fh, 900px);
+  transform: scale(var(--scale, .6));
+  transform-origin: center center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .16);
+  transition: border-radius .3s ease;
+}
+
+.showroom__frame[data-device="mobile"] {
+  border-radius: 26px;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .95), 0 0 0 10px #16120e, 0 0 0 11px rgba(255, 255, 255, .18);
+}
+
+.showroom__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.showroom__hint {
+  margin: 0;
+  padding: 11px clamp(14px, 1.6vw, 22px) 13px;
+  border-top: 1px solid rgba(242, 236, 227, .1);
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+
+.showroom-open { overflow: hidden; }
+
+/* --- 4. Живое демо внутри кейса ----------------------------------- */
+
+.case-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+
+.case-live .note { margin: 0; }
+
+/* --- 5. FAQ в две колонки ---------------------------------------- */
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.faq-grid .faq-aside { position: sticky; top: 104px; }
+
+.faq-grid .faq-list { margin-top: 0; }
+
+@media (max-width: 880px) {
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .faq-grid .faq-aside { position: static; }
+}
+
+/* --- 6. Адаптив добавок ------------------------------------------ */
+
+@media (max-width: 880px) {
+  .case-plate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-plate > div:nth-child(odd) { border-right: 1px solid rgba(242, 236, 227, .06); }
+  .showroom { padding: 0; }
+  .showroom__panel {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  .showroom__bar { gap: 8px 10px; padding: 10px 12px; }
+  .showroom__title { font-size: 18px; }
+  .showroom__external { display: none; }
+  .showroom__hint { font-size: 10.5px; padding: 9px 12px 11px; }
+}
+
+@media (max-width: 560px) {
+  .case-shelf__play {
+    font-size: 10px;
+    padding: 8px 12px 8px 9px;
+    gap: 7px;
+  }
+  .case-shelf__play-icon { width: 18px; height: 18px; }
+  .case-shelf__play-icon::before { border-left-width: 5px; border-top-width: 3.5px; border-bottom-width: 3.5px; }
+  .case-plate { grid-template-columns: minmax(0, 1fr); }
+  .case-plate > div:nth-child(odd) { border-right: 0; }
+  .showroom__switch button { padding: 6px 10px; font-size: 10px; }
+  .showroom__tour { padding: 7px 11px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showroom__scrim,
+  .showroom__panel { animation: none; }
+  .showroom__dot { animation: none; }
+  .case-shelf__media img,
+  .case-shelf__media video { transition: none; }
+}

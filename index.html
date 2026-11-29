@@ -32,13 +32,23 @@
 <link rel="preload" href="assets/fonts/golos-cyrillic-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero/workshop.webp" as="image">
 <link rel="preload" href="assets/hero/screen-main.webp" as="image">
-<link rel="stylesheet" href="workshop.css?v=20261120d3">
-<link rel="stylesheet" href="hero.css?v=20261120d3">
-<link rel="stylesheet" href="redesign.css?v=20261120d3">
+<link rel="stylesheet" href="workshop.css?v=20261120d8">
+<link rel="stylesheet" href="hero.css?v=20261120d8">
+<link rel="stylesheet" href="redesign.css?v=20261120d10">
+<link rel="stylesheet" href="v3.css?v=20261129a">
 
 <noscript><style>.hero-stage{opacity:1}</style></noscript>
 </head>
 <body>
+
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-arrow-solid" viewBox="0 0 24 24">
+    <path d="M21.4 2.6 2.9 10.4a1.2 1.2 0 0 0 .1 2.2l7.1 2.8 2.8 7.1a1.2 1.2 0 0 0 2.2.1L21.4 2.6Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-arrow-drag" viewBox="0 0 24 24">
+    <path d="M2.2 12 9 5.2v4.6h6V5.2L21.8 12 15 18.8v-4.6H9v4.6L2.2 12Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+</svg>
 
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 
@@ -69,7 +79,7 @@
             <a href="#contact">Контакты</a>
           </div>
         </details>
-        <a class="tab tab--accent" href="https://t.me/IOpaWho" target="_blank" rel="noopener">Telegram <svg class="arrow-solid arrow-solid--up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.9h9.4V4.9L21.9 12l-9.5 7.1v-5H3a1 1 0 0 1 0-2.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></a>
+        <a class="tab tab--accent" href="https://t.me/IOpaWho" target="_blank" rel="noopener">Telegram <svg class="arrow-solid arrow-solid--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
       </nav>
     </div>
   </div>
@@ -80,14 +90,15 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <img class="hero-ambient" src="assets/hero/workshop.webp" width="1586" height="992" alt="" aria-hidden="true">
     <div class="hero-copy" data-layer="copy">
-      <p class="hero-intro" data-text="intro">Дизайн и разработка сайтов для услуг, товаров и небольших компаний.</p>
+      <p class="hero-intro" data-text="intro">Юрий · независимый разработчик сайтов</p>
       <h1 id="hero-title" data-text="title">
-        <span class="line"><span class="line-in">Выдуваю сайты,</span></span>
-        <span class="line"><span class="line-in">как стекло</span></span>
+        <span class="line"><span class="line-in">Сайты для бизнеса.</span></span>
+        <span class="line"><span class="line-in">С характером.</span></span>
       </h1>
+      <p class="hero-purpose">Помогаю понятно показать ваши товары и услуги — от первого впечатления до выбора и обращения.</p>
       <div class="hero-actions">
-        <a class="glass-cta" href="https://t.me/IOpaWho" target="_blank" rel="noopener" data-text="cta">Обсудить проект в Telegram <svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 2.6 2.9 10.4a1.2 1.2 0 0 0 .1 2.2l7.1 2.8 2.8 7.1a1.2 1.2 0 0 0 2.2.1L21.4 2.6Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></a>
-        <a class="hero-secondary" href="#work">Смотреть проекты</a>
+        <a class="glass-cta" href="#work" data-text="cta">Смотреть проекты <svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+        <a class="hero-secondary" href="https://t.me/IOpaWho" target="_blank" rel="noopener">Обсудить проект в Telegram<svg class="arrow-solid arrow-solid--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
       </div>
       <p class="hero-facts" data-text="facts">От идеи и структуры до адаптивной сборки и запуска<br>Напрямую со мной — без посредников</p>
     </div>
@@ -102,12 +113,36 @@
       <img class="exhibit-stand" data-layer="stand" src="assets/hero/stand.webp" width="990" height="992" alt="" aria-hidden="true">
       <figure class="exhibit-panel exhibit-panel--main" data-layer="main">
         <img class="exhibit-glass" src="assets/hero/glass.webp" width="1024" height="700" alt="" aria-hidden="true">
-        <div class="exhibit-surface">
-          <img src="assets/hero/screen-main.webp" width="1440" height="900" alt="Первый экран демо-макета «Люблю, целую»: букет, заголовок и выбор по бюджету" fetchpriority="high">
-          <figcaption>Главная · первый экран</figcaption>
+        <div class="exhibit-surface" data-exhibit>
+          <img class="exhibit-screen is-on" data-screen="lyublyu" src="assets/hero/screen-main.webp" width="1440" height="900" alt="Первый экран демо-макета «Люблю, целую»: букет, заголовок и выбор по бюджету" fetchpriority="high">
+          <img class="exhibit-screen" data-screen="smena" src="assets/hero/screen-smena.webp" width="1440" height="900" alt="Первый экран демо-сайта кофейни «Смена»" loading="lazy" decoding="async">
+          <img class="exhibit-screen" data-screen="luma" src="assets/hero/screen-luma.webp" width="1440" height="900" alt="Панель записи демо-продукта LUMA" loading="lazy" decoding="async">
+          <figcaption data-caption>«Люблю, целую» · демо витрины</figcaption>
         </div>
       </figure>
     </div>
+    </div>
+
+    <div class="hero-cases" aria-label="Демонстрационные проекты">
+      <div class="hero-cases__track" id="hero-cases-track" tabindex="0" aria-label="Листайте проекты вправо и влево">
+        <a class="hero-case" href="#case-flowers">
+          <img src="assets/lyublyu-hero.webp" width="1440" height="900" alt="Первый экран цветочного салона «Люблю, целую»">
+          <span>«Люблю, целую» <span>Демо витрины ↗</span></span>
+        </a>
+        <a class="hero-case" href="#smena">
+          <img src="assets/smena-hero.webp" width="1430" height="900" alt="Первый экран кофейни «Смена»" loading="lazy">
+          <span>«Смена» <span>Демо кофейни ↗</span></span>
+        </a>
+        <a class="hero-case" href="#luma">
+          <img src="cases/luma/screenshots/dashboard.jpg" width="1440" height="900" alt="Панель записи LUMA" loading="lazy">
+          <span>LUMA <span>Концепт записи ↗</span></span>
+        </a>
+      </div>
+      <div class="hero-cases__controls" hidden>
+        <button type="button" data-hero-prev aria-label="Предыдущий кейс" aria-controls="hero-cases-track">←</button>
+        <span data-hero-count aria-live="polite" aria-atomic="true">1 / 3</span>
+        <button type="button" data-hero-next aria-label="Следующий кейс" aria-controls="hero-cases-track">→</button>
+      </div>
     </div>
   </section>
 
@@ -136,64 +171,83 @@
   <section class="case-index" id="work" aria-labelledby="case-index-title">
     <div class="wrap">
       <div class="case-index__head">
-        <h2 id="case-index-title">Выберите проект</h2>
-        <p>Цветочный салон, кофейня и интерфейс для студии. Откройте работу, которая ближе к вашей задаче.</p>
+        <h2 id="case-index-title">Три задачи.<br>Три разных решения.</h2>
+        <p>Витрина товаров, сайт места и интерфейс записи. Три демонстрационных проекта — не клиентские заказы. Выберите близкую задачу и посмотрите, как устроено решение.</p>
       </div>
-      <nav class="case-shelf" aria-label="Каталог демонстрационных проектов">
-        <a class="case-shelf__item" href="#case-flowers" data-case-link="case-flowers">
-          <span class="case-shelf__image">
+      <div class="case-shelf" role="list">
+        <article class="case-shelf__item" data-case-link="case-flowers" role="listitem">
+          <div class="case-shelf__stagebox">
+          <a class="case-shelf__media" href="#case-flowers" aria-label="Разбор проекта «Люблю, целую»">
             <img src="assets/lyublyu-hero.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview="assets/previews/lyublyu.mp4"></video>
             <span class="case-shelf__stage">Демо-сайт</span>
-          </span>
-          <span class="case-shelf__details">
+          </a>
+          <a class="case-shelf__play" href="cases/lyublyu/" target="_blank" rel="noopener" data-showroom data-demo="cases/lyublyu/" data-open-url="cases/lyublyu/" data-title="«Люблю, целую»"><span class="case-shelf__play-icon" aria-hidden="true"></span>Смотреть вживую</a>
+          </div>
+          <div class="case-shelf__details">
             <span class="case-shelf__type">Цветочный салон</span>
             <strong class="case-shelf__title">«Люблю, целую»</strong>
             <span class="case-shelf__description">Витрина букетов и выбор по бюджету</span>
-            <span class="case-shelf__link">Открыть разбор <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-        <a class="case-shelf__item" href="#smena" data-case-link="smena">
-          <span class="case-shelf__image">
+            <a class="case-shelf__link" href="#case-flowers">Открыть разбор <svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          </div>
+        </article>
+        <article class="case-shelf__item" data-case-link="smena" role="listitem">
+          <div class="case-shelf__stagebox">
+          <a class="case-shelf__media" href="#smena" aria-label="Разбор проекта «Смена»">
             <img src="assets/smena-hero.webp" width="1430" height="900" alt="" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview="assets/previews/smena.mp4"></video>
             <span class="case-shelf__stage">Демо-сайт</span>
-          </span>
-          <span class="case-shelf__details">
+          </a>
+          <a class="case-shelf__play" href="cases/smena/" target="_blank" rel="noopener" data-showroom data-demo="cases/smena/" data-open-url="cases/smena/" data-title="Кофейня «Смена»"><span class="case-shelf__play-icon" aria-hidden="true"></span>Смотреть вживую</a>
+          </div>
+          <div class="case-shelf__details">
             <span class="case-shelf__type">Кофейня</span>
             <strong class="case-shelf__title">«Смена»</strong>
             <span class="case-shelf__description">Меню, фильтры и расписание</span>
-            <span class="case-shelf__link">Открыть разбор <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-        <a class="case-shelf__item" href="#luma" data-case-link="luma">
-          <span class="case-shelf__image">
+            <a class="case-shelf__link" href="#smena">Открыть разбор <svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          </div>
+        </article>
+        <article class="case-shelf__item" data-case-link="luma" role="listitem">
+          <div class="case-shelf__stagebox">
+          <a class="case-shelf__media" href="#luma" aria-label="Разбор проекта LUMA">
             <img src="cases/luma/screenshots/dashboard.jpg" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview="assets/previews/luma.mp4"></video>
             <span class="case-shelf__stage">Концепт продукта</span>
-          </span>
-          <span class="case-shelf__details">
+          </a>
+          <a class="case-shelf__play" href="cases/luma/" target="_blank" rel="noopener" data-showroom data-demo="cases/luma/" data-open-url="cases/luma/" data-title="LUMA — запись для студии"><span class="case-shelf__play-icon" aria-hidden="true"></span>Смотреть вживую</a>
+          </div>
+          <div class="case-shelf__details">
             <span class="case-shelf__type">Запись для студии</span>
             <strong class="case-shelf__title">LUMA</strong>
             <span class="case-shelf__description">Запись клиентов и рабочая панель</span>
-            <span class="case-shelf__link">Открыть разбор <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </a>
-      </nav>
+            <a class="case-shelf__link" href="#luma">Открыть разбор <svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="case" id="case-flowers" aria-labelledby="work-title">
     <div class="wrap">
       <div class="case-head">
-        <h2 id="work-title">Цветочный салон:<br>букет за две минуты</h2>
-        <p class="lead">«Люблю, целую» придуман, я сделал его как образец. Задача была простая: человек заходит с телефона и сразу понимает, какой букет взять и сколько это стоит. Слева страница, которая была, справа моя.</p>
+        <h2 id="work-title">Сначала букет.<br>Потом детали.</h2>
+        <p class="lead">Цветочный салон «Люблю, целую» — демо витрины. Задача: помочь посетителю выбрать букет по поводу и бюджету, затем перейти к заказу. Сравнение ниже показывает два учебных варианта страницы, а не историю клиентского редизайна.</p>
       </div>
 
+      <dl class="case-plate">
+        <div><dt>Задача</dt><dd>Дать выбрать букет по поводу и бюджету</dd></div>
+        <div><dt>Роль</dt><dd>Структура, дизайн, вёрстка, тексты</dd></div>
+        <div><dt>Что внутри</dt><dd>Витрина, фильтры, карточка букета, заказ в мессенджер</dd></div>
+        <div><dt>Статус</dt><dd>Демо-проект, бренд вымышлен</dd></div>
+      </dl>
+
       <div class="compare glass-frame" style="--split: 52%">
-        <img class="cmp-before" src="assets/lyublyu-before.webp" width="1440" height="900" alt="Сайт цветочного салона до переработки: длинная страница с мелким текстом и без выбора по бюджету" loading="lazy" decoding="async">
+        <img class="cmp-before" src="assets/lyublyu-before.webp" width="1440" height="900" alt="Учебный исходный вариант: длинная страница с мелким текстом и без выбора по бюджету" loading="lazy" decoding="async">
         <div class="cmp-after">
           <img src="assets/lyublyu-hero.webp" width="1440" height="900" alt="Переработанный макет: крупный первый экран, букет, цены и кнопка заказа" loading="lazy" decoding="async">
         </div>
         <span class="cmp-line" aria-hidden="true"></span>
-        <span class="cmp-grip" aria-hidden="true"><span>↔</span></span>
+        <span class="cmp-grip" aria-hidden="true"><svg class="cmp-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-drag"/></svg></span>
         <input class="cmp-range" type="range" min="0" max="100" value="52" step="1" aria-label="Сравнение: сдвиньте, чтобы увидеть сайт до и после переработки">
         <span class="cmp-tag cmp-tag--before" aria-hidden="true">было</span>
         <span class="cmp-tag cmp-tag--after" aria-hidden="true">стало</span>
@@ -203,24 +257,24 @@
         <div class="case-what">
           <h3>Что именно сделано</h3>
           <ul class="ticks">
-            <li>Собрал выбор: повод, размер, бюджет. Вместо простыни текста.</li>
-            <li>Поставил цены S, M, XL и кнопку заказа в мессенджер. Текст заказа подставляется сам.</li>
-            <li>Проверил на телефоне и с клавиатуры. Без JavaScript страница тоже читается.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Собрал выбор: повод, размер, бюджет. Вместо простыни текста.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Поставил цены S, M, XL и кнопку заказа в мессенджер. Текст заказа подставляется сам.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Проверил на телефоне и с клавиатуры. Без JavaScript страница тоже читается.</li>
           </ul>
-          <a class="btn btn--glass btn--glass-primary" href="https://yuriimasl.github.io/lyublyu-demo/" target="_blank" rel="noopener">Открыть демо-макет<span class="arr" aria-hidden="true">↗</span></a>
-          <p class="note">Цифр и отзывов у макета нет.</p>
+          <a class="btn btn--glass btn--glass-primary" href="cases/lyublyu/" target="_blank" rel="noopener" data-showroom data-demo="cases/lyublyu/" data-open-url="cases/lyublyu/" data-title="«Люблю, целую»">Смотреть вживую<svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          <p class="note">Демо-сайт · бренд и предложения вымышлены. <a href="cases/lyublyu/" target="_blank" rel="noopener">Открыть в новой вкладке</a>.</p>
         </div>
         <div class="case-truth">
-          <h3>Что здесь честно</h3>
-          <p>Салон выдуман, заказы ненастоящие. Всё на странице придумано для примера.</p>
-          <p>Второй макет ниже, кофейня: там меню с фильтрами и часы работы.</p>
+          <h3>Почему так</h3>
+          <p>Фотография помогает выбрать глазами. Размеры и цены рядом позволяют сравнить варианты, не разыскивая условия по всей странице.</p>
+          <p>Путь к заказу ведёт в мессенджер: посетитель может уточнить состав и доставку до покупки.</p>
         </div>
       </div>
 
       <a class="case-next" href="#smena">
         <span>Следующий проект</span>
         <strong>Кофейня «Смена»</strong>
-        <span class="case-next__arrow" aria-hidden="true">→</span>
+        <span class="case-next__arrow" aria-hidden="true"><svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></span>
       </a>
     </div>
   </section>
@@ -231,6 +285,13 @@
         <h2 id="smena-title">Кофейня и обжарка:<br>меню и фильтры</h2>
         <p class="lead">«Смена» придумана: кофейня в бывшем цехе на Кирова, 4. Второй образец. Внутри меню с фильтрами, часы работы и номер смены.</p>
       </div>
+
+      <dl class="case-plate">
+        <div><dt>Задача</dt><dd>Показать меню и часы так, чтобы гость решился прийти</dd></div>
+        <div><dt>Роль</dt><dd>Структура, дизайн, вёрстка, тексты</dd></div>
+        <div><dt>Что внутри</dt><dd>Меню с фильтрами, расписание, номер смены, дуотон-фото</dd></div>
+        <div><dt>Статус</dt><dd>Демо-проект, бренд вымышлен</dd></div>
+      </dl>
 
       <div class="case-board glass-frame">
         <figure class="case-screen case-screen--phone">
@@ -246,24 +307,24 @@
         <div class="case-what">
           <h3>Что именно сделано</h3>
           <ul class="ticks">
-            <li>Меню с фильтрами «кофе / не кофе / еда», счётчик позиций и ровные цены.</li>
-            <li>Часы «открыто до…», номер смены и меню, которое работает с клавиатуры.</li>
-            <li>Бумага, кобальт и розовый. Фото в дуотоне, шрифты лежат в проекте.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Меню с фильтрами «кофе / не кофе / еда», счётчик позиций и ровные цены.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Часы «открыто до…», номер смены и меню, которое работает с клавиатуры.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Бумага, кобальт и розовый. Фото в дуотоне, шрифты лежат в проекте.</li>
           </ul>
-          <a class="btn btn--glass btn--glass-primary" href="cases/smena/" target="_blank" rel="noopener">Открыть демо-макет<span class="arr" aria-hidden="true">↗</span></a>
-          <p class="note">Название, меню и события придуманы.</p>
+          <a class="btn btn--glass btn--glass-primary" href="cases/smena/" target="_blank" rel="noopener" data-showroom data-demo="cases/smena/" data-open-url="cases/smena/" data-title="Кофейня «Смена»">Смотреть вживую<svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          <p class="note">Название, меню и события придуманы. <a href="cases/smena/" target="_blank" rel="noopener">Открыть в новой вкладке</a>.</p>
         </div>
         <div class="case-truth">
-          <h3>Что здесь честно</h3>
-          <p>Отзывов, логотипов клиентов и цифр здесь нет: их пока не существует.</p>
-          <p>Чужие работы своим именем не подписываю, поэтому в портфолио только мои макеты.</p>
+          <h3>Почему так</h3>
+          <p>Для гостя важнее всего меню и часы работы. Фильтры разделяют напитки и еду, чтобы не приходилось просматривать всё подряд.</p>
+          <p>Газетная сетка и фотографии передают характер места, а информация остаётся текстом — её удобно читать и на телефоне.</p>
         </div>
       </div>
 
       <a class="case-next" href="#luma">
         <span>Следующий проект</span>
         <strong>LUMA — запись для студии</strong>
-        <span class="case-next__arrow" aria-hidden="true">→</span>
+        <span class="case-next__arrow" aria-hidden="true"><svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></span>
       </a>
     </div>
   </section>
@@ -275,6 +336,13 @@
         <p class="lead">LUMA — демонстрационный цифровой продукт для небольших студий и сервисных команд. Клиент сам выбирает услугу и время, владелец ведёт расписание, команду и базу в одном месте.</p>
       </div>
 
+      <dl class="case-plate">
+        <div><dt>Задача</dt><dd>Дать клиенту записаться самому, владельцу — видеть день</dd></div>
+        <div><dt>Роль</dt><dd>Продуктовый дизайн, интерфейс, прототип</dd></div>
+        <div><dt>Что внутри</dt><dd>Запись в пять шагов, календарь, панель владельца</dd></div>
+        <div><dt>Статус</dt><dd>Концепт, не внедрение</dd></div>
+      </dl>
+
       <figure class="luma-board glass-frame">
         <img src="cases/luma/screenshots/dashboard.jpg" width="1440" height="900" alt="Панель управления LUMA: расписание недели, записи и услуги студии" loading="lazy" decoding="async">
         <figcaption><span>Рабочая панель · демо-данные</span><span>широкий экран 1440</span></figcaption>
@@ -284,24 +352,24 @@
         <div class="case-what">
           <h3>Что можно попробовать</h3>
           <ul class="ticks">
-            <li>Пошаговую запись: услуга, специалист, дата, время и контакты.</li>
-            <li>Расписание, статусы, поиск по записям и карточки клиентов.</li>
-            <li>Изменение услуг и команды с сохранением в браузере.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Пошаговую запись: услуга, специалист, дата, время и контакты.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Расписание, статусы, поиск по записям и карточки клиентов.</li>
+            <li><svg class="ticks__arrow arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg>Изменение услуг и команды с сохранением в браузере.</li>
           </ul>
-          <a class="btn btn--glass btn--glass-primary" href="cases/luma/" target="_blank" rel="noopener">Открыть интерактивный кейс<span class="arr" aria-hidden="true">↗</span></a>
-          <p class="note">Концепт продукта · все данные демонстрационные.</p>
+          <a class="btn btn--glass btn--glass-primary" href="cases/luma/" target="_blank" rel="noopener" data-showroom data-demo="cases/luma/" data-open-url="cases/luma/" data-title="LUMA — запись для студии">Смотреть вживую<svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
+          <p class="note">Концепт продукта · все данные демонстрационные. <a href="cases/luma/" target="_blank" rel="noopener">Открыть в новой вкладке</a>.</p>
         </div>
         <div class="case-truth">
-          <h3>Что здесь честно</h3>
-          <p>LUMA — самостоятельный концепт, не внедрение для клиента. Имена, записи и суммы придуманы, реальные уведомления не отправляются.</p>
-          <p>Я делаю сайты и интерфейсы для малого бизнеса. Если у вас свой процесс записи или продаж, его можно спроектировать под вашу задачу.</p>
+          <h3>Почему так</h3>
+          <p>Клиенту — последовательный выбор услуги и времени. Владельцу — обзор расписания и статусов. Два разных сценария не мешают друг другу.</p>
+          <p>Это концепт, не внедрение: записи сохраняются только в браузере, реальные уведомления не отправляются.</p>
         </div>
       </div>
 
       <a class="case-next case-next--contact" href="#contact">
         <span>Дальше</span>
         <strong>Обсудить похожий проект</strong>
-        <span class="case-next__arrow" aria-hidden="true">→</span>
+        <span class="case-next__arrow" aria-hidden="true"><svg class="arrow-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></span>
       </a>
     </div>
   </section>
@@ -390,8 +458,11 @@
   </section>
 
   <section class="faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <h2 id="faq-title">Частые вопросы</h2>
+    <div class="wrap faq-grid">
+      <div class="faq-aside">
+        <h2 id="faq-title">Частые вопросы</h2>
+        <p class="faq-more">Не нашли свой вопрос? <a href="#contact">Напишите мне</a> — отвечу лично.</p>
+      </div>
       <div class="faq-list">
         <details class="faq-item">
           <summary>Сколько стоит сайт?</summary>
@@ -422,7 +493,6 @@
           <p class="faq-answer">Перед запуском проверю сайт на телефоне и компьютере, передам доступы и короткую инструкцию. Если понадобится помощь, останусь на связи.</p>
         </details>
       </div>
-      <p class="faq-more">Не нашли свой вопрос? <a href="#contact">Напишите мне</a> — отвечу лично.</p>
     </div>
   </section>
 
@@ -435,7 +505,7 @@
       <div class="about-copy">
         <h2 id="about-title">Меня зовут Юрий.<br>Делаю сам, от первой встречи до запуска.</h2>
         <p>Без агентства и менеджеров: вы говорите со мной, я же и собираю страницу. Беру небольшие дела, где сайт нужен, чтобы человек выбрал и написал.</p>
-        <p>В портфолио три демо-кейса: цветочный салон, кофейня и цифровой продукт LUMA. Чужие работы своим именем не подписываю. Следующим может стать ваш сайт.</p>
+        <p>Сейчас в портфолио три демо-кейса: цветочный салон, кофейня и цифровой продукт LUMA. Они показывают подход к структуре и интерфейсу. Коммерческих заказов пока не было — это открытая точка старта, а не выдуманный опыт.</p>
       </div>
     </div>
   </section>
@@ -446,7 +516,7 @@
       <h2 id="contact-title">Давайте сделаем сайт для вашего дела</h2>
       <p class="lead">Расскажите о бизнесе и задаче. Я предложу подходящий формат сайта, обозначу этапы и сориентирую по стоимости до начала работы.</p>
       <div class="contact-actions">
-        <a class="btn btn--glass btn--glass-primary btn--big" href="https://t.me/IOpaWho" target="_blank" rel="noopener">Написать в Telegram<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn--glass btn--glass-primary btn--big" href="https://t.me/IOpaWho" target="_blank" rel="noopener">Написать в Telegram<svg class="arrow-solid arrow-solid--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-solid"/></svg></a>
         <a class="btn btn--glass" href="https://vk.ru/see_the_root" target="_blank" rel="noopener">ВКонтакте</a>
         <a class="phone" href="tel:+79292322074">+7 929 232-20-74</a>
       </div>
@@ -456,6 +526,31 @@
   </section>
 
 </main>
+
+<div class="showroom" id="showroom" hidden>
+  <div class="showroom__scrim" data-close></div>
+  <div class="showroom__panel" role="dialog" aria-modal="true" aria-labelledby="showroom-title" aria-describedby="showroom-hint">
+    <div class="showroom__bar">
+      <p class="showroom__kicker">Живое демо<span class="showroom__dot" aria-hidden="true"></span></p>
+      <h2 class="showroom__title" id="showroom-title">Демо</h2>
+      <div class="showroom__tools">
+        <div class="showroom__switch" role="group" aria-label="Ширина экрана">
+          <button type="button" data-device="desktop" aria-pressed="true">Компьютер</button>
+          <button type="button" data-device="mobile" aria-pressed="false">Телефон</button>
+        </div>
+        <button type="button" class="showroom__tour" data-tour aria-pressed="false">Пауза</button>
+        <a class="showroom__external" href="cases/smena/" target="_blank" rel="noopener">Открыть в новой вкладке</a>
+        <button type="button" class="showroom__close" data-close aria-label="Закрыть живое демо"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="showroom__stage">
+      <div class="showroom__frame" data-device="desktop">
+        <iframe title="Живое демо" loading="lazy"></iframe>
+      </div>
+    </div>
+    <p class="showroom__hint" id="showroom-hint">Демо прокручивается само. Колесо мыши или клик останавливают тур.</p>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="wrap foot-inner">
@@ -478,10 +573,11 @@
 
 <script src="vendor/gsap.min.js?v=3.13.0" defer></script>
 <script src="vendor/ScrollTrigger.min.js?v=3.13.0" defer></script>
-<script src="workshop.js?v=20261120d3" defer></script>
-<script src="hero-layout.js?v=20261120d3" defer></script>
-<script src="hero-cta.js?v=20261120d3" defer></script>
-<script src="portfolio-motion.js?v=20261120d3" defer></script>
+<script src="workshop.js?v=20261120d10" defer></script>
+<script src="hero-layout.js?v=20261120d9" defer></script>
+<script src="hero-cta.js?v=20261120d8" defer></script>
+<script src="portfolio-motion.js?v=20261120d8" defer></script>
+<script src="v3.js?v=20261129a" defer></script>
 
 </body>
 </html>
