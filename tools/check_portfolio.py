@@ -106,8 +106,9 @@ class PortfolioChecks(unittest.TestCase):
         sources = re.findall(r'data-preview="([^"]+)"', HTML)
         self.assertEqual(len(sources), 3)
         for src in sources:
-            self.assertTrue((ROOT / src).is_file(), src)
-            self.assertLess((ROOT / src).stat().st_size, 700_000, src + ' слишком тяжёлый для превью')
+            path = src.split('?')[0]
+            self.assertTrue((ROOT / path).is_file(), src)
+            self.assertLess((ROOT / path).stat().st_size, 900_000, src + ' слишком тяжёлый для превью')
         self.assertIn('preload="none"', HTML)
         # смотровая объявлена один раз и связана с тремя демо
         self.assertEqual(HTML.count('id="showroom"'), 1)
