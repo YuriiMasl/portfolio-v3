@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://yuriimasl.github.io/portfolio-v2/</loc>
+    <loc>https://yuriimasl.github.io/portfolio-v3/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://yuriimasl.github.io/portfolio-v2/cases/smena/</loc>
+    <loc>https://yuriimasl.github.io/portfolio-v3/cases/smena/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://yuriimasl.github.io/portfolio-v2/cases/luma/</loc>
+    <loc>https://yuriimasl.github.io/portfolio-v3/cases/luma/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -160,7 +160,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertEqual(HTML.count('<li class="step">'), 6)
         self.assertIn('id="process"', HTML)
         self.assertIn('id="faq"', HTML)
-        self.assertIn('rel="canonical" href="https://yuriimasl.github.io/portfolio-v2/"', HTML)
+        self.assertIn('rel="canonical" href="https://yuriimasl.github.io/portfolio-v3/"', HTML)
         self.assertIn('redesign.css?v=20261120d10', HTML)
         self.assertIn('portfolio-motion.js?v=20261120d8', HTML)
         self.assertNotIn('.reveal', HTML)
@@ -263,13 +263,13 @@ class PortfolioChecks(unittest.TestCase):
     def test_discovery_files_and_noindex(self):
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
         for loc in (
-            'https://yuriimasl.github.io/portfolio-v2/',
-            'https://yuriimasl.github.io/portfolio-v2/cases/smena/',
-            'https://yuriimasl.github.io/portfolio-v2/cases/luma/',
+            'https://yuriimasl.github.io/portfolio-v3/',
+            'https://yuriimasl.github.io/portfolio-v3/cases/smena/',
+            'https://yuriimasl.github.io/portfolio-v3/cases/luma/',
         ):
             self.assertIn(f'<loc>{loc}</loc>', sitemap)
         robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
-        self.assertIn('Sitemap: https://yuriimasl.github.io/portfolio-v2/sitemap.xml', robots)
+        self.assertIn('Sitemap: https://yuriimasl.github.io/portfolio-v3/sitemap.xml', robots)
         self.assertIn('Disallow: /editor.html', robots)
         self.assertIn('noindex', (ROOT / 'editor.html').read_text(encoding='utf-8'))
 
