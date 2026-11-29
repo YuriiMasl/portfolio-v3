@@ -342,6 +342,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  place-content: center;
   overflow: hidden;
   padding: clamp(10px, 1.6vw, 26px);
   background-image:
