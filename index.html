@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="workshop.css?v=20261120d8">
 <link rel="stylesheet" href="hero.css?v=20261120d8">
 <link rel="stylesheet" href="redesign.css?v=20261120d10">
-<link rel="stylesheet" href="v3.css?v=20261129a">
+<link rel="stylesheet" href="v3.css?v=20261129p">
 
 <noscript><style>.hero-stage{opacity:1}</style></noscript>
 </head>
@@ -539,6 +539,7 @@
           <button type="button" data-device="desktop" aria-pressed="true">Компьютер</button>
           <button type="button" data-device="mobile" aria-pressed="false">Телефон</button>
         </div>
+        <span class="showroom__width" data-width aria-live="polite">1440 px</span>
         <button type="button" class="showroom__tour" data-tour aria-pressed="false">Пауза</button>
         <a class="showroom__external" href="cases/smena/" target="_blank" rel="noopener">Открыть в новой вкладке</a>
         <button type="button" class="showroom__close" data-close aria-label="Закрыть живое демо"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -547,6 +548,7 @@
     <div class="showroom__stage">
       <div class="showroom__frame" data-device="desktop">
         <iframe title="Живое демо" loading="lazy"></iframe>
+        <div class="showroom__grip" data-grip role="separator" aria-orientation="vertical" aria-label="Ширина макета: тяните или жмите стрелки" tabindex="0" aria-valuemin="320" aria-valuemax="1440" aria-valuenow="1440"><span aria-hidden="true"></span></div>
       </div>
     </div>
     <p class="showroom__hint" id="showroom-hint">Демо прокручивается само. Колесо мыши или клик останавливают тур.</p>
@@ -578,7 +580,7 @@
 <script src="hero-layout.js?v=20261120d9" defer></script>
 <script src="hero-cta.js?v=20261120d8" defer></script>
 <script src="portfolio-motion.js?v=20261120d8" defer></script>
-<script src="v3.js?v=20261129a" defer></script>
+<script src="v3.js?v=20261129p" defer></script>
 
 </body>
 </html>

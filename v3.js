@@ -110,18 +110,21 @@
   var externalLink = overlay.querySelector('.showroom__external');
   var tourButton = overlay.querySelector('.showroom__tour');
   var hintEl = overlay.querySelector('.showroom__hint');
-  var deviceButtons = Array.prototype.slice.call(overlay.querySelectorAll('[data-device]'));
+  var widthEl = overlay.querySelector('[data-width]');
+  var grip = overlay.querySelector('[data-grip]');
+  var deviceButtons = Array.prototype.slice.call(overlay.querySelectorAll('.showroom__switch [data-device]'));
   var closers = Array.prototype.slice.call(overlay.querySelectorAll('[data-close]'));
   var showroomOpen = false;
   var lastFocus = null;
 
-  var devices = {
-    desktop: { width: 1440, height: 900, label: 'компьютер' },
-    mobile: { width: 390, height: 844, label: 'телефон' }
-  };
+  var PRESETS = { desktop: 1440, mobile: 390 };
+  var MIN_WIDTH = 320;
+  var MAX_WIDTH = 1440;
 
   var state = {
-    device: 'desktop',
+    width: 1440,
+    height: 900,
+    scale: 1,
     demo: '',
     external: '',
     tour: true,
@@ -136,22 +139,37 @@
   };
 
   function layout() {
-    var device = devices[state.device];
     var box = stage.getBoundingClientRect();
     var padding = 24;
     var scale = Math.min(
-      (box.width - padding) / device.width,
-      (box.height - padding) / device.height,
+      (box.width - padding) / state.width,
+      (box.height - padding) / state.height,
       1
     );
     if (!isFinite(scale) || scale <= 0) scale = 0.5;
-    frame.style.setProperty('--fw', device.width + 'px');
-    frame.style.setProperty('--fh', device.height + 'px');
+    state.scale = scale;
+    frame.style.setProperty('--fw', state.width + 'px');
+    frame.style.setProperty('--fh', state.height + 'px');
     frame.style.setProperty('--scale', scale.toFixed(4));
-    frame.setAttribute('data-device', state.device);
-    hintEl.textContent = state.device === 'mobile'
-      ? 'Так демо выглядит на телефоне. Тур прокручивает страницу сам — колесо мыши останавливает.'
-      : 'Демо прокручивается само. Колесо мыши или клик останавливают тур.';
+    frame.setAttribute('data-device', state.width <= 600 ? 'mobile' : 'desktop');
+    if (widthEl) widthEl.textContent = state.width + ' px';
+    if (grip) grip.setAttribute('aria-valuenow', String(state.width));
+    deviceButtons.forEach(function (button) {
+      var preset = PRESETS[button.getAttribute('data-device')];
+      button.setAttribute('aria-pressed', String(Math.abs(preset - state.width) < 12));
+    });
+    hintEl.textContent = state.width <= 600
+      ? 'Так демо выглядит на телефоне: тот же код, другая ширина. Тяните правый край, чтобы проверить любую.'
+      : 'Демо прокручивается само. Колесо мыши или клик останавливают тур. Тяните правый край рамки — макет перестраивается.';
+  }
+
+  function setWidth(width) {
+    var next = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(width)));
+    // «Телефон» — это ещё и другая высота: 390×844, как настоящий экран.
+    var height = next <= 600 ? 844 : 900;
+    state.width = next;
+    state.height = height;
+    layout();
   }
 
   function tourTick(now) {
@@ -244,15 +262,65 @@
   }
 
   function setDevice(device) {
-    if (!devices[device]) return;
-    state.device = device;
-    deviceButtons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-device') === device));
-    });
-    layout();
+    var preset = PRESETS[device];
+    if (!preset) return;
+    setWidth(preset);
   }
 
+  function bindGrip() {
+    if (!grip) return;
+    var startX = 0;
+    var startWidth = 0;
+    var dragging = false;
+
+    function move(event) {
+      if (!dragging) return;
+      var delta = (event.clientX - startX) / (state.scale || 1);
+      setWidth(startWidth + delta);
+    }
+
+    function end() {
+      if (!dragging) return;
+      dragging = false;
+      grip.classList.remove('is-dragging');
+      document.body.classList.remove('is-resizing');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      // мягкая посадка на пресеты
+      ['mobile', 'desktop'].forEach(function (name) {
+        if (Math.abs(PRESETS[name] - state.width) < 26) setWidth(PRESETS[name]);
+      });
+    }
+
+    function begin(event) {
+      dragging = true;
+      startX = event.clientX;
+      startWidth = state.width;
+      grip.classList.add('is-dragging');
+      document.body.classList.add('is-resizing');
+      // события ловим на window: указатель уходит с ручки на iframe,
+      // и без этого pointermove до неё не доходит
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+      event.preventDefault();
+    }
+
+    grip.addEventListener('pointerdown', begin);
+    grip.addEventListener('keydown', function (event) {
+      var step = event.shiftKey ? 80 : 20;
+      if (event.key === 'ArrowLeft') { setWidth(state.width - step); event.preventDefault(); }
+      else if (event.key === 'ArrowRight') { setWidth(state.width + step); event.preventDefault(); }
+      else if (event.key === 'Home') { setWidth(MIN_WIDTH); event.preventDefault(); }
+      else if (event.key === 'End') { setWidth(MAX_WIDTH); event.preventDefault(); }
+    });
+  }
+
+  bindGrip();
+
   function openShowroom(trigger) {
+    if (showroomOpen) return;
     showroomOpen = true;
     lastFocus = trigger || document.activeElement;
     state.demo = trigger.getAttribute('data-demo') || '';

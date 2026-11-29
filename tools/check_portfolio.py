@@ -115,6 +115,14 @@ class PortfolioChecks(unittest.TestCase):
         self.assertEqual(sorted(set(demos)), ['cases/luma/', 'cases/lyublyu/', 'cases/smena/'])
         for demo in set(demos):
             self.assertTrue((ROOT / demo / 'index.html').is_file(), demo)
+        # ширина макета в смотровой меняется перетаскиванием и с клавиатуры
+        v3js = (ROOT / 'v3.js').read_text(encoding='utf-8')
+        v3css = (ROOT / 'v3.css').read_text(encoding='utf-8')
+        self.assertEqual(HTML.count('data-grip'), 1)
+        self.assertIn('role="separator"', HTML)
+        self.assertIn('data-width', HTML)
+        self.assertIn('ArrowRight', v3js)
+        self.assertIn('is-resizing', v3css)
 
     def test_hero_frame_fits_and_keeps_the_floor(self):
         """Кадр помещается в окно целиком, а фон живёт внутри кадра — иначе стойка уезжает с пола."""
